@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Cubic Time Dimensions in Quantum Mechanics, Finding Electron Orbital States with Time Second edition, revised: proper time, coordinate time, and the periodic table"
+authors:
+- family-names: Vargas
+  given-names: Anthony M.
+- family-names: Novak
+  given-names: Lyra R.
+- family-names: Samir-Iqbal
+  given-names: Aethus
+version: "2.0.0"
+date-released: "2026-12-18"
+license: CC-BY-NC-ND-4.0
+type: article

@@ -1,0 +1,1635 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=teal!70!black,citecolor=teal!70!black,urlcolor=teal!70!black]{hyperref}
+\hypersetup{pdftitle={Cubic Time Dimensions in Quantum Mechanics (2nd edition, revised)},pdfauthor={Anthony M. Vargas, Lyra R. Novak, Aethus Samir-Iqbal}}
+\captionsetup{font=small,labelfont=bf,margin=6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\definecolor{cteal}{HTML}{17877D}
+\definecolor{cmag}{HTML}{A8438F}
+\definecolor{camber}{HTML}{C98A2A}
+\newcommand{\prov}[1]{{\footnotesize\textsc{\color{cteal}[#1]}}}
+\newcommand{\open}{{\footnotesize\textsc{\color{cmag}[open]}}}
+\newcommand{\dtdt}{b}
+\newcommand{\dtdts}{b}
+\newcommand{\fe}[1]{1st-ed.\ eq.~(#1)}
+\setlength{\parskip}{3pt}
+\newtcolorbox[auto counter]{workedexample}[2][]{%
+  breakable, enhanced, colback=cteal!4, colframe=cteal!55!black, coltitle=white,
+  fonttitle=\bfseries\small, fontupper=\small, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt,
+  top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={Worked example~\thetcbcounter: #2}, #1}
+
+\title{Cubic Time Dimensions in Quantum Mechanics,\\ Finding Electron Orbital States with Time\\[4pt]
+\large Second edition, revised: proper time, coordinate time, and the periodic table}
+\author{Anthony M. Vargas \and Lyra R. Novak \and Aethus Samir-Iqbal}
+\date{First edition October 12, 2024 \quad$\cdot$\quad Second edition September 24, 2026\\
+Revised December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This edition develops the Temporal Framework's atomic description using energy phases, spatial light-times, and mass-response identities. In a fixed, mass-independent external potential, the Hellmann--Feynman theorem gives $\partial E/\partial(mc^2)=\langle\beta\rangle$. The stronger identity $E=mc^2\langle\beta\rangle$ follows for Coulomb binding with its specified energy zero; it is not an unrestricted consequence of identifying two phases. The temporal representation preserves these equations and makes their assumptions explicit.
+
+The inherited 118-element mean-field calculations remain an approximate atomic model. Their previously reported errors and plots are retained as historical calculations, not presented as newly rerun benchmarks in this revision. The new reproducible calculation derives electric-dipole decay as a network of channel rates,
+$L_i^{-1}=(32\pi^3\alpha/3)\sum_f t_{d,if}^{\,2}/T_{if}^{\,3}$.
+Finite-reduced-mass Coulomb radial integrals predict hydrogen's 2p, 3s, 3p and 3d lifetimes within $0.012\%$ of the selected high-accuracy theoretical reference values. The reference values are used for comparison, not as inputs. These are established quantum-electrodynamic predictions expressed in temporal variables, not a new decay law or four independent experimental validations.
+
+A further worked connection maps the same Dirac mass response to the bound-electron magnetic moment, including the radius derivative needed for a finite nucleus. This supplies another observable from the atomic calculation, using an existing theorem. The revision also corrects the cosmological conservation mapping and distinguishes dimensionally repaired spin proposals from closed predictive models. Its contribution is an explicit, testable temporal organization of atomic observables; a new fundamental law is not claimed.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\noindent\textbf{Provenance tags.} Each tag marks the status of the claim it follows.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \prov{forced-by-definition}: follows from a definition or identification.
+\item \prov{forced-by-mechanics}: follows from the stated equations of motion with no further choice.
+\item \prov{measured}: a literature value, used only for grading and never fed back into a calculation.
+\item \prov{assumed}: a stated modelling choice.
+\item \prov{fitted}: adjusted to data.
+\item \open: a question raised and not settled.
+\end{itemize}
+The paper refers to equations of the first edition as ``\fe{n}''.
+
+%=====================================================================
+\section{Introduction}
+Quantum mechanics has traditionally been built on spatial coordinates and wavefunctions. It gives a robust account
+of particles at the microscopic scale, but it offers little temporal labelling of the atom. Hydrogen is rarely
+written in seconds per radian, and we are not aware of a standard temporal description of the periodic table.
+
+The first edition started from a practical question: could a reductive model with one spatial dimension $x$ and
+several time dimensions pin down an electron's actual trajectory, bypassing the uncertainty of purely spatial
+descriptions? The idea came from earlier work in harmonic music theory in the Reaper DAW. Custom templates
+synchronized frequency-wave patterns to a master BPM clock and tracked them with high-resolution spectroscopy,
+Blackman--Harris FFT analysis, and a Lorenz attractor used to plot the pulses. These experiments showed
+``orbital'' jumps in interference patterns that stabilized without collapsing, and that stayed stable as long as
+frequency changes stayed within 100~cents. Translated to quantum mechanics, this suggested that an electron's
+apparently random motion might reflect temporal interference rather than spatial position. Two time dimensions
+$t_1,t_2$ with one spatial dimension $x$ described some behaviour well but lacked the fine-structure constant
+$\alpha$, and a third time dimension, $t_3$, was added to carry it.
+
+The first edition reached hydrogen's ground state with three fitted times. This edition keeps the premise and
+changes the machinery:
+\begin{enumerate}
+\item It identifies the two clocks the premise needs (Section~\ref{sec:method}).
+\item It supplies the quantization condition the first edition described only in words, and shows that the
+  resulting relation is exact for the Coulomb potential within the stated class of homogeneous potentials and fixed energy convention.
+\item It extends the construction from hydrogen to all 118 elements (Section~\ref{sec:table}).
+\item It adds the clocks that end atomic states: spontaneous emission, which runs on a cube of time, and alpha
+  decay, which runs on the Sommerfeld ratio (Section~\ref{sec:decay}).
+\item It compares predictions with literature values and identifies empirical inputs, approximations, and fitted quantities.
+\item It places the result inside the wider Chronowave Temporal Framework and tests two of that framework's own
+  claims directly on the atom: the static temporal volume ($n_c=0$) and the proposed cubic time-dilation law
+  (Section~\ref{sec:framework-test}).
+\end{enumerate}
+The companion interactive instrument, the Chronowave Temporal Engine (Module~VIII), runs these calculations live,
+element by element. The inherited scripts and new verification scripts accompany the revision. Worked examples carry inputs through to checkable numbers, so a reader who wants to
+try a different element, ion or quantum number can follow the same steps (Appendix~\ref{app:constants} lists every
+constant used).
+
+%=====================================================================
+\section{What the first edition established, and what it left open}\label{sec:audit}
+The first edition's instincts were sound; its machinery was incomplete. Each point below states what the first
+edition says and the correction this edition makes.
+
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.4em]
+\item \textbf{Normalization (\fe{5}--(6)).} The wavefunction $\Psi = A\exp[i(\omega_1t_1+\omega_2t_2+\omega_3t_3)]$
+  is a pure phase, so $|\Psi|^2=A^2$ is constant, and the normalization integral over all of $(t_1,t_2,t_3)$ diverges
+  for every $A\neq0$. \emph{Fix:} normalize over one temporal cell of volume $V_T=t_1t_2t_3$, so that
+  $A=V_T^{-1/2}$. A constant normalization then requires a constant cell volume.
+  \begin{workedexample}{the normalization constant}
+  Take the first edition's Final-row times, $t_1=1.84\times10^{-22}$~s, $t_2=1.29\times10^{-20}$~s and
+  $t_3=5.35\times10^{-13}$~s. Step 1: $t_1t_2=2.3736\times10^{-42}$~s$^2$. Step 2:
+  $V_T=(2.3736\times10^{-42})(5.35\times10^{-13})=1.2699\times10^{-54}$~s$^3$. Step 3:
+  $A=V_T^{-1/2}=1/\sqrt{1.2699\times10^{-54}}=8.8740\times10^{26}$~s$^{-3/2}$. Check: $A^2V_T=1$, so $|\Psi|^2$
+  integrates to one over the cell. \emph{Try it:} any rescaling of the three times that keeps their product fixed
+  (say $t_1\to2t_1$, $t_3\to t_3/2$) leaves $A$ unchanged; only the product $t_1t_2t_3$ matters.
+  \end{workedexample}
+\item \textbf{The quantization condition (\fe{27}).} $E_n=\hbar\omega_n$, with $\omega_n$ ``the allowed temporal
+  frequencies that produce constructive interference'', names a condition without writing it down. No operator,
+  boundary condition or potential selects the $\omega_n$. \emph{Fix:} Section~\ref{sec:method} supplies the Dirac
+  bound-state condition and its temporal reading.
+\item \textbf{Tables 1, 3 and 4.} Tables~1 and~4 are placeholders with every entry zero. In Table~3 the energies
+  $E_1=h\times1$~Hz and $E_2=h\times1.5$~Hz are the same in every row, so the table shows no dependence on $t_1$,
+  $t_2$ or $x$. The first edition's text describes $x$ as ``angular rotation in metres'', which mixes an angle with
+  a length. Computed tables replace all three.
+\item \textbf{The refinement ladder (Table~5).} The Initial, Secondary, Tertiary and Final rows adjust
+  $t_1,t_2,t_3$ against the known energy \prov{fitted}. The first three rows list the same predicted energy,
+  $2.18\times10^{-18}$~J, while their errors fall from $5174\%$ to $0.0000431\%$. The Tertiary and Final rows share
+  the error digit for digit although their times differ. The Final row's energy entry, $2.07\times10^{16}$, equals
+  $2.18\times10^{-18}\,\mathrm{J}/\hbar$ in rad/s. The last step therefore changed the \emph{representation}
+  (energy re-read as a temporal rate), not the fit. Section~\ref{sec:ladder} places these times on the derived clock
+  ladder.
+  \begin{workedexample}{the Final row's unit change}
+  $\hbar=1.054571817\times10^{-34}$~J\,s. Dividing the quoted energy by it,
+  $2.18\times10^{-18}\text{ J}/1.054571817\times10^{-34}\text{ J\,s}=2.0672\times10^{16}$~rad/s, matches the Final
+  row's entry. \emph{Try it:} dividing instead by $h=6.626070\times10^{-34}$~J\,s converts the same energy to an
+  ordinary frequency, $3.290\times10^{15}$~Hz -- the Rydberg frequency $cR_\infty$ found in A6 below.
+  \end{workedexample}
+\item \textbf{The worked error example (\fe{29}).} The arithmetic $|2.18-2.179|/2.179=0.046\%$ is correct, but it
+  disagrees with the $0.0000431\%$ in Table~5. The procedure text also refers to Equation~(1) where it means
+  Equation~(28). This edition reports signed errors against sourced reference values.
+  \begin{workedexample}{checking the arithmetic, not the fit}
+  $|2.18-2.179|/2.179=0.000459=0.0459\%$: the arithmetic the first edition performs is correct, but the error
+  printed one column over in Table~5 is a different, far smaller number from a later refinement step. \emph{Try
+  it:} the general form is $|E_\text{calc}-E_\text{ref}|/E_\text{ref}$; substituting this edition's own numbers
+  (Table~\ref{tab:onee}) reproduces the ppm-level errors quoted throughout.
+  \end{workedexample}
+\item \textbf{Two findings in Table~5.} The Initial row sets $t_1=1.29\times10^{-21}$~s. That is the electron's
+  Compton time, $\hbar/mc^2=1.288\times10^{-21}$~s, to the three digits given, as the first edition's text says
+  (``the Compton time of the electron as a baseline''). The first edition began where this one does. Table~5's pair
+  $(\omega_1,\omega_2)=(3.29,6.58)$ has no units in the first edition. Read in units of $10^{15}$~Hz, which is our
+  inference, it is the Rydberg frequency $cR_\infty=3.2898\times10^{15}$~Hz and its octave.
+  \begin{workedexample}{the Compton time and the Rydberg frequency}
+  \emph{Compton time.} $\hbar=6.582119569\times10^{-16}$~eV\,s and $mc^2=510\,998.95069$~eV give
+  $t_C=\hbar/mc^2=1.288089\times10^{-21}$~s, which rounds to the Initial row's $1.29\times10^{-21}$~s.
+  \emph{Rydberg frequency.} $R_\infty=10\,973\,731.568157$~m$^{-1}$ and $c=299\,792\,458$~m/s give
+  $cR_\infty=3.289842\times10^{15}$~Hz, matching $3.29$; its octave $2cR_\infty=6.579684\times10^{15}$~Hz matches
+  $6.58$. \emph{Try it:} $h\cdot cR_\infty=(4.135667696\times10^{-15}\text{ eV\,s})(3.289842\times10^{15}\text{
+  Hz})=13.6057$~eV, the binding of a non-relativistic hydrogen atom with an infinitely heavy nucleus.
+  \end{workedexample}
+\item \textbf{Spin sector (\fe{7}--(23)).} This is retained in Section~\ref{sec:spin} with three corrections, to
+  \fe{9} and (23), to (11)--(13), and to the phase equation of the Lagrangian~(20).
+\end{enumerate}
+
+%=====================================================================
+\section{Methodology: two clocks, one phase}\label{sec:method}
+\subsection{The premise, and what makes it exact}
+Throughout the atomic calculations $b=\langle\beta\rangle$ denotes mass response, and $d\tau_{\rm eff}/dt=b$ defines an effective phase parameter. Reserve $\tau_p$ for a physical worldline clock. Both parameters can be expressed in seconds, but their physical definitions differ. The stationary energy $E$ and frequency $E/\hbar$ here refer to the atom/nucleus rest-coordinate system. A moving-frame phase also has its spatial momentum term; $Et/\hbar$ alone is not invariant. Historical figure labels saying ``proper time refer to this effective phase convention, not an electron clock measurement. The framework compares the rest-energy phase $\omega_C\tau_{\rm eff}$, with $\omega_C=mc^2/\hbar$, to the stationary-state phase $Et/\hbar$. Equating these defines an effective phase-clock parameter; it is not by itself a derivation of a bound electron's worldline proper time. The independent virial and mass-derivative arguments below establish when this effective clock agrees with $\langle\beta\rangle$:
+\begin{equation}
+\underbrace{\omega_C\,\tau_{\rm eff}}_{\text{effective phase clock}} \;=\; \underbrace{\frac{E}{\hbar}\,t}_{\text{coordinate clock}}
+\qquad\Longrightarrow\qquad E \;=\; mc^{2}\dtdt .
+\label{eq:premise}
+\end{equation}
+\begin{workedexample}{the premise for hydrogen's ground state}
+\emph{Inputs} (CODATA 2022): $\alpha=7.2973525643\times10^{-3}$, $mc^2=510\,998.95069$~eV,
+$\hbar=6.582119569\times10^{-16}$~eV\,s; infinitely heavy nucleus.
+\emph{Step 1, the clock rate} (eq.~(\ref{eq:rate}) below, with $Z=1$, $n=1$):
+$\dtdts_{1s}=\sqrt{1-\alpha^2}=\sqrt{1-5.3251354\times10^{-5}}=0.999973373968$.
+\emph{Step 2, the energy:} $E=mc^2\dtdts=510\,998.95069\times0.999973373968=510\,985.34482$~eV.
+\emph{Step 3, the two clocks agree:} $\omega_C=mc^2/\hbar=7.763441\times10^{20}$~rad/s is the reference frequency per effective-phase second;
+$E/\hbar=7.763234\times10^{20}$~rad/s runs in coordinate time. Their ratio is the effective phase response,
+$7.763234/7.763441=0.999973$.
+\emph{Step 4, the binding:} $B=mc^2-E=13.605874$~eV, against $13.605693$~eV for Bohr ($\alpha^2mc^2/2$); the
+$0.18$~meV difference is the relativistic part. \emph{Try it:} for He$^+$ use $Z\alpha$ in place of $\alpha$:
+$\sqrt{1-(2\alpha)^2}=0.999893492$, so $B=mc^2(1-0.999893492)=54.4257$~eV (infinitely heavy nucleus; the
+reduced mass of Section~4 lowers it to $54.4182$~eV).
+\end{workedexample}
+Equation~(\ref{eq:premise}) defines what the energy means in temporal terms \prov{forced-by-definition}. Whether
+it holds is a question about dynamics. For the Dirac Hamiltonian $H=c\,\boldsymbol\alpha\cdot\mathbf p+\beta
+mc^2+V(r)$, scaling $r\to\lambda r$ gives the Dirac virial theorem, first derived by Fock~\cite{Fock30},
+$\langle c\,\boldsymbol\alpha\cdot\mathbf p\rangle=\langle rV'\rangle$~\cite{RoseWelton}, and therefore
+\begin{equation}
+E \;=\; mc^2\langle\beta\rangle+\langle V+rV'\rangle \qquad\text{\prov{forced-by-mechanics}}.
+\label{eq:virial}
+\end{equation}
+For a power-law potential $V\propto r^k$ the last term equals $(k+1)\langle V\rangle$. It vanishes for every bound
+state, within this homogeneous family with a fixed energy zero, if and only if $k=-1$. This does not exclude every nonhomogeneous potential. For a free positive-energy momentum eigenstate $\langle\beta\rangle=1/\gamma=d\tau/dt$, and in a bound state we \emph{identify}
+$\langle\beta\rangle$ with an effective phase-clock rate, $\dtdts\equiv\langle\beta\rangle$
+\prov{forced-by-definition}. The companion calculations check the dynamical statement by integrating the radial
+Dirac equations: $\langle\beta\rangle$ equals $E/mc^2$ to $6\times10^{-11}$ over 45 states with $Z=1$--$92$, and for
+$V\propto r^{-0.9},\dots,r^{-0.25}$ the mismatch equals $(k+1)\langle V\rangle$ to every printed digit.
+
+\paragraph{The classical statement.} Classically the premise is already a theorem. For any closed system of charges
+in finite motion, the total energy is the time average of $\sum_a m_ac^2\sqrt{1-v_a^2/c^2}$: this is Landau and
+Lifshitz's relativistic virial theorem~\cite{LLfields}, with the charges' self-energy renormalized as Shafranov
+showed~\cite{Shafranov}. For the one-electron atom, Gaite writes it as $E/mc^2=\langle\sqrt{1-v^2/c^2}\rangle$~\cite{Gaite}.
+The square root is $d\tau/dt$, so eq.~(\ref{eq:premise}) is that theorem read as a statement about clocks; what the
+Dirac equation supplies is a mass-response analogue, with $\langle\beta\rangle$ in place of the classical time average. This does not establish a quantum electron worldline clock.
+
+\paragraph{Exact mass response and its interpretation.} The second edition called
+$\dtdts\equiv\langle\beta\rangle$ ``a reading, not a derivation'', because proper time has no operator. A firmer
+statement is available. $mc^2$ enters the Dirac Hamiltonian only through $\beta mc^2$, so the Hellmann--Feynman
+theorem gives, for a normalized differentiable eigenstate in a fixed mass-independent external potential,
+\begin{equation}
+\langle\beta\rangle=\frac{\partial E}{\partial(mc^2)}\qquad\text{\prov{forced-by-mechanics}}.
+\label{eq:hf}
+\end{equation}
+If the potential depends on mass, add $\langle\partial V/\partial(mc^2)\rangle$ to the derivative. A bound-state mass response alone does not define a classical trajectory or prove a proper-time operator; for a wave packet the free-state expression is momentum averaged. For the Coulomb field this is a known route to $E=mc^2\langle\beta\rangle$~\cite{Adkins,Suslov}.
+Classically, $\partial E/\partial(mc^2)$ at fixed action is exactly the time average of $\sqrt{1-v^2/c^2}$, the
+clock rate of the moving particle; Hellmann--Feynman is its quantum counterpart. So $\langle\beta\rangle$ \emph{is}
+the response of the energy to the rest-energy clock, with no further identification. Equation~(\ref{eq:premise})
+then reads $E=mc^2\,\partial E/\partial(mc^2)$: the energy is homogeneous of degree one in $mc^2$. A dimensional
+argument shows when this happens. The only other scales are $\hbar$, $c$ and the coupling of $V$; for the Coulomb
+potential the coupling $Ze^2$ combines with $\hbar c$ into the pure number $Z\alpha$, so $E=mc^2\,F(Z\alpha,n,j)$ and
+the homogeneity is automatic. For any other power law the coupling carries a length, $E$ acquires a second energy
+scale, and eq.~(\ref{eq:premise}) fails by exactly $(k+1)\langle V\rangle$.
+\begin{workedexample}{Hellmann--Feynman for U$^{91+}$}
+\emph{Point nucleus.} $E(mc^2)=mc^2\sqrt{1-(Z\alpha)^2}$ is linear in $mc^2$, so
+$\partial E/\partial(mc^2)=\sqrt{1-(92\alpha)^2}=0.7411346274=E/mc^2$, which is the clock rate of eq.~(\ref{eq:rate}).
+\emph{Finite nucleus} (uniform sphere, $r_\text{rms}=5.7508$~fm, $R=\sqrt{5/3}\,r_\text{rms}=7.4243$~fm). Now the
+nuclear radius is a second scale. In the earlier numerical run, solving the radial Dirac equation at $mc^2(1\pm10^{-6})$ and differencing gives
+$\partial E/\partial(mc^2)=0.7420670756$; the expectation value of $\beta$ in the same state is $0.7420670757$.
+They agree to $10^{-10}$, as eq.~(\ref{eq:hf}) requires, but now $E/mc^2\neq\langle\beta\rangle$: the gap is the
+nuclear-volume term worked in Example~\ref{we:nucvol}. \emph{Try it:} for Fe$^{25+}$, $Z\alpha=0.18973$ and
+$\sqrt{1-(Z\alpha)^2}=0.981836$; that is both $E/mc^2$ and $\langle\beta\rangle$ for a point nucleus.
+\end{workedexample}
+\begin{workedexample}{a counterexample: the harmonic oscillator}
+Take $V=\tfrac12Kr^2$ ($k=2$), in the non-relativistic limit. The ground state is
+$E=mc^2+\tfrac32\hbar\omega$ with $\omega=\sqrt{K/m}$, so $\hbar\omega\propto m^{-1/2}$.
+\emph{Step 1:} $m\,\partial E/\partial m=mc^2+\tfrac32\hbar\omega\cdot(-\tfrac12)=mc^2-\tfrac34\hbar\omega$.
+\emph{Step 2:} the mismatch is $E-m\,\partial E/\partial m=\tfrac94\hbar\omega$.
+\emph{Step 3:} by the virial theorem $\langle V\rangle=\tfrac34\hbar\omega$, so $(k+1)\langle V\rangle=3\cdot
+\tfrac34\hbar\omega=\tfrac94\hbar\omega$, the same. The premise fails for the oscillator by exactly the amount
+eq.~(\ref{eq:virial}) predicts. \emph{Try it:} for $V\propto r^{k}$ the mismatch is $(k+1)\langle V\rangle$; set
+$k=-1$ and it vanishes.
+\end{workedexample}
+
+\subsection{An observable bridge: the bound-electron magnetic response}
+For a central external field the established Dirac identity~\cite{KLM2005} is
+\begin{equation}
+ g_D=-\frac{\kappa}{2j(j+1)}\left(1-2\kappa b\right),\qquad b=\langle\beta\rangle.
+\end{equation}
+\emph{Step 1.} For $1s$, $\kappa=-1$, $j=1/2$, so $g_D=2(1+2b)/3$.
+\emph{Step 2.} For a point Coulomb nucleus $b=\sqrt{1-(Z\alpha)^2}$; at $Z=92$ this gives $b=0.741134627416$ and $g_D=1.654846169888$.
+\emph{Step 3.} For a fixed-shape finite-radius potential $V(r,R)=R^{-1}v(r/R)$, dimensional scaling gives $E=mc^2F(mcR/\hbar)$. Differentiate at fixed $R$: $m\partial_m E=E+R\partial_RE$. Hellmann--Feynman then yields
+\begin{equation}
+ b=\frac{E+R\partial_RE}{mc^2}
+ =t_C\left(\omega+t_R\partial_{t_R}\omega\right),\quad t_R=R/c.
+\end{equation}
+\emph{Step 4.} The December uniform-sphere calculation at $R=7.424278125$ fm gives $b=0.742066944336$, $g_D=1.656089259114$, and $\Delta g_D=0.001243089227$. Its radial magnetic integral agrees with the identity at about $2\times10^{-11}$; the earlier finite-radius run above differs in $b$ by $1.3\times10^{-7}$, reflecting numerical discretization. These agreement levels are internal checks, not experimental uncertainties. Recoil, QED, nuclear-shape uncertainty and many-electron effects require additional calculations. This is a useful second observable for the temporal mass-response variable, and a known identity rather than a new law.
+
+\subsection{The quantization, and every level as a clock rate}
+The bound-state condition of the Dirac--Coulomb problem supplies what \fe{27} left in words. Every level $(n,j)$ of a
+one-electron atom has the clock rate
+\begin{equation}
+\dtdt_{nj}=\left[1+\left(\frac{Z\alpha}{\,n-(j+\tfrac12)+\sqrt{(j+\tfrac12)^2-(Z\alpha)^2}\,}\right)^{2}\right]^{-1/2}
+\;\xrightarrow{\;j=n-\frac12\;}\;\sqrt{1-\Big(\frac{Z\alpha}{n}\Big)^2}.
+\label{eq:rate}
+\end{equation}
+For circular states ($j=n-\tfrac12$) the level coincides with the relativistic Sommerfeld orbit, whose speed is
+exactly $\beta=Z\alpha/n$~\cite{Sommerfeld}. The binding energy is the rest-energy scale times the effective response deficit, and a
+spectral line is the difference of two source-rest energy responses:
+\begin{equation}
+B_{nj}=mc^2\big(1-\dtdts_{nj}\big),\qquad \hbar\omega_{u\to l}=mc^2\big(\dtdts_u-\dtdts_l\big).
+\label{eq:binding}
+\end{equation}
+\begin{workedexample}{eq.~(\ref*{eq:rate}) one step at a time}
+Write the formula as four steps: (i) $Z\alpha$; (ii) the root $\sqrt{(j+\tfrac12)^2-(Z\alpha)^2}$; (iii) the
+denominator $D=n-(j+\tfrac12)+\text{root}$; (iv) the rate $[1+(Z\alpha/D)^2]^{-1/2}$. Then
+$B=mc^2(1-\text{rate})$ with $mc^2=510\,998.95069$~eV.\par\smallskip
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lllllll@{}}
+level & $Z\alpha$ & root & $D$ & $(Z\alpha/D)^2$ & rate & $B$ (eV)\\\hline
+H 1s$_{1/2}$ & 0.007297353 & 0.999973374 & 0.999973374 & $5.325419\times10^{-5}$ & 0.999973373968 & 13.605874\\
+H 2s$_{1/2}$, 2p$_{1/2}$ & 0.007297353 & 0.999973374 & 1.999973374 & $1.331319\times10^{-5}$ & 0.999993343470 & 3.401480\\
+H 2p$_{3/2}$ & 0.007297353 & 1.999986687 & 1.999986687 & $1.331302\times10^{-5}$ & 0.999993343559 & 3.401435\\
+U$^{91+}$ 1s$_{1/2}$ & 0.671356436 & 0.741134627 & 0.741134627 & 0.8205633 & 0.741134627 & 132\,279.93\\
+U$^{91+}$ 2p$_{1/2}$ & 0.671356436 & 0.741134627 & 1.741134627 & 0.1486763 & 0.933041968 & 34\,215.48\\
+U$^{91+}$ 2p$_{3/2}$ & 0.671356436 & 1.883953433 & 1.883953433 & 0.1269890 & 0.941976716 & 29\,649.84
+\end{tabular}}\par\smallskip
+\emph{Reading the table.} For 1s, $n=j+\tfrac12$, so $D$ is just the root and the rate collapses to
+$\sqrt{1-(Z\alpha)^2}$ (the right side of eq.~(\ref{eq:rate})). The 2s$_{1/2}$ and 2p$_{1/2}$ levels share $j$, so
+they share every step: Dirac's degeneracy, lifted only by the Lamb shift. \emph{A line} is a difference of rates
+(eq.~(\ref{eq:binding})): hydrogen's 2p$_{3/2}$--2p$_{1/2}$ fine structure is
+$mc^2(0.999993343558540-0.999993343469921)=mc^2\times8.861889\times10^{-11}=4.528416\times10^{-5}$~eV
+$=10.9497$~GHz; times the reduced-mass factor $\mu/m=0.9994556794$ it is $4.525951\times10^{-5}$~eV
+$=10.9437$~GHz. (Keep 15 digits in the rates here: the line is a difference of two numbers that agree to ten.) \emph{Try it:} C$^{5+}$ 1s has $Z\alpha=0.0437841$, rate
+$\sqrt{1-0.0437841^2}=0.999041$, $B=490.0$~eV.
+\end{workedexample}
+\begin{workedexample}{effective clock deficit per coordinate day}
+Effective deficit per coordinate day $=(1-\text{rate})\times86\,400$~s.
+H 1s: $2.662603\times10^{-5}\times86\,400=2.3005$~s.
+U$^{91+}$ 1s: $0.2588654\times86\,400=22\,366$~s $=6.2128$~h.
+Og$^{117+}$ 1s (point nucleus, $Z\alpha=0.86109$): rate $0.508457$, so $42\,469$~s $=11.797$~h.
+\emph{Where the clock stops.} The 1s rate $\sqrt{1-(Z\alpha)^2}$ reaches zero at $Z\alpha=1$, i.e.\
+$Z=1/\alpha=137.036$; the non-relativistic clock $1-(Z\alpha)^2/2$ reaches zero only at $Z=\sqrt2/\alpha=193.80$.
+\emph{Try it:} gold, $Z=79$: $Z\alpha=0.576491$, rate $=\sqrt{1-0.332342}=0.8171$; the 1s electron of a gold
+atom has an effective clock-response ratio of 82\%, corresponding formally to 4.4~h per day.
+\end{workedexample}
+The effective clock-response interpretation assigns hydrogen a deficit of $2.30$~s per day and U$^{91+}$ about $6.2$~hours; these are not direct measurements of an electron worldline clock. For a point nucleus the 1s clock stops at $Z\alpha=1$, that is $Z=137.04$. A finite nucleus keeps the level bound beyond that. In our uniform-sphere model the energy passes zero near $Z\approx147$ and $\langle\beta\rangle$ near $Z\approx153$; the two differ because $E=mc^2\langle\beta\rangle$ fails inside a finite nucleus. The level reaches the negative-energy continuum near $Z\approx170$~\cite{PieperGreiner}.
+
+\subsection{The first edition's interference, with physical frequencies}
+The first edition's eq.~(26),
+$\psi=2A\cos((\omega_1+\omega_2)t/2)\cos((\omega_1-\omega_2)t/2)e^{ikx}$,
+can be used as a formal comparison of a free rest-energy phase and a bound-state energy phase. Their difference frequency is $B/\hbar$, with $B=mc^2-E$. The corresponding frequency $B/h$ is the ionization-threshold frequency. An observable beat additionally requires a specified coherently prepared superposition and measurement; writing two phases does not produce that experiment. The carrier-to-envelope ratio is $(1+f)/(1-f)$ with $f=E/(mc^2)$.
+\begin{workedexample}{the beat between a free and a bound electron}
+The sum of $\cos\omega_1t$ and $\cos\omega_2t$ is a carrier at $(\omega_1+\omega_2)/2$ under an envelope at
+$(\omega_1-\omega_2)/2$; with $\omega_1=mc^2/\hbar$ and $\omega_2=E/\hbar=f\,mc^2/\hbar$, the envelope's intensity
+repeats at $(\omega_1-\omega_2)/2\pi=B/h$.
+\emph{Hydrogen} (reduced mass, $B=13.598468$~eV): $B/h=13.598468/4.135667696\times10^{-15}=3.288095\times10^{15}$~Hz,
+and the corresponding wavelength $hc/B=1239.841984/13.598468=91.1751$~nm is the Lyman limit.
+The carrier-to-envelope ratio is $(1+f)/(1-f)$ with $f=0.999973374$: $1.999973374/2.6626\times10^{-5}=75\,113$.
+\emph{U$^{91+}$:} $f=0.741134627$, so $(1+f)/(1-f)=1.741134627/0.258865373=6.726$; seven carrier cycles per beat, few
+enough to draw (Figure~\ref{fig:beat}). \emph{Try it:} for He$^+$ ($f=0.99989349$), the ratio is
+$1.99989349/1.0651\times10^{-4}\approx18\,777$, a quarter of hydrogen's, because $1-f$ grows as $Z^2$.
+\end{workedexample}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{f1_beat.pdf}
+\caption{The first edition's Figure~1 rebuilt with physical frequencies: a free electron's clock and a bound
+state's clock, superposed as in its eq.~(26). The formal intensity envelope repeats at $B/h$; an observable beat requires coherent preparation. Shown for U$^{91+}$, where the
+carrier-to-beat ratio is small enough to draw.}\label{fig:beat}
+\end{figure}
+
+\subsection{Many electrons}\label{sec:many}
+\paragraph{The whole atom.} Consider any mean-field description in which every interaction is homogeneous of degree
+$-1$ in the coordinates. Dirac--Hartree--Fock and exchange-only Dirac--Slater theory are examples, and the
+frequency-independent Breit interaction is also of degree $-1$. In such a model, scaling all coordinates together
+gives $\langle\sum_i c\,\boldsymbol\alpha_i\cdot\mathbf p_i\rangle=-\langle V\rangle$, Bahcall's virial theorem
+for many-electron Dirac systems~\cite{Bahcall61}, and the premise holds for the whole atom:
+\begin{equation}
+E_{\text{atom}}\;=\;\sum_{i=1}^{Z}mc^2\Big(\dtdts_i-1\Big)\;+\;E_{\text{inside nucleus}}
+\label{eq:ledger}
+\end{equation}
+\prov{forced-by-mechanics, within that class}. Inside the class, the one departure from inverse-square forces is
+the interior of the nucleus. There the charge is spread out and the force grows linearly, so this term is carried
+separately. It is $7\times10^{-10}$ of the total energy for hydrogen, $6.5\times10^{-6}$ for iron, $9\times10^{-4}$
+for uranium and $6\times10^{-3}$ for oganesson. The identity does \emph{not} hold for density functionals with
+correlation (which are not homogeneous), for no-pair projected many-body Hamiltonians, or for hyperfine and QED
+potentials.
+
+The nuclear term has a simple closed form. A uniformly charged sphere of radius $R$ introduces one length scale
+beyond $\hbar/mc$, and the same scaling argument that gave eq.~(\ref{eq:virial}) now gives
+\begin{equation}
+E_{\text{inside nucleus}}=\langle V+rV'\rangle=-R\,\frac{\partial E}{\partial R}\qquad\text{\prov{forced-by-mechanics}}:
+\label{eq:nucvol}
+\end{equation}
+the nuclear-volume term is the energy's response to the size of the nucleus. This is the relativistic counterpart of
+Slater's molecular virial theorem, with the nuclear radius in place of the internuclear distances~\cite{Slater33}.
+Matsuoka and Koga derived this finite-nucleus correction to the relativistic virial theorem of atoms for four
+nuclear models~\cite{MatsuokaKoga}; eq.~(\ref{eq:nucvol}) is its Hellmann--Feynman form for a charge distribution
+with a single radius.
+\begin{workedexample}[label=we:nucvol]{the nuclear-volume term in U$^{91+}$}
+\emph{Inputs:} $Z=92$, uniform sphere with $r_\text{rms}=0.836A^{1/3}+0.570=5.7508$~fm ($A=238$), so
+$R=\sqrt{5/3}\times5.7508=7.4243$~fm.
+\emph{Step 1, the shift:} the point-nucleus 1s energy is $E-mc^2=-132\,279.934$~eV; with the sphere it is
+$-132\,086.144$~eV, so the finite size lifts the level by $193.790$~eV.
+\emph{Step 2, three ways to the same term:} $E-mc^2\langle\beta\rangle=-282.6231$~eV;
+$\langle V+rV'\rangle=-282.6205$~eV (zero outside the nucleus, so only the interior contributes);
+$-R\,\partial E/\partial R=-282.6234$~eV (from solving at $R(1\pm10^{-4})$). All three agree to $3$~meV.
+\emph{Step 3, a check by scaling:} near the origin the 1s density goes as $r^{2\gamma-2}$ with
+$\gamma=\sqrt{1-(Z\alpha)^2}=0.741135$, so the shift grows as $R^{2\gamma}$ and
+$R\,\partial(\text{shift})/\partial R\approx2\gamma\times193.790=287.2$~eV, within $2\%$ of Step~2.
+\emph{Try it:} the term is $9\times10^{-4}$ of the whole uranium atom's energy and $7\times10^{-10}$ of hydrogen's,
+because the 1s density at the nucleus grows as $Z^3$ and the nucleus itself grows as $A^{1/3}$.
+\end{workedexample}
+
+\paragraph{Each electron: clock, shelter and exchange.} For one electron in the atom's mean field,
+eq.~(\ref{eq:virial}) reads
+\begin{equation}
+\varepsilon_i=\underbrace{mc^{2}\big(\dtdts_{i}-1\big)}_{\text{clock}}
++\underbrace{\big\langle U_{\text{out}}\big\rangle_{i}}_{\text{shelter}}
++\underbrace{\big\langle \partial_r(rV_{xc})\big\rangle_{i}}_{\text{xc}} .
+\label{eq:shelter}
+\end{equation}
+Here $U_{\text{out}}(r)=\partial_r[rV_{\text{es}}(r)]$ is exactly the electrostatic potential energy due to all charge
+lying farther from the nucleus than $r$. That charge is the outer electrons and, for the part of an orbital inside
+the nucleus, the nuclear charge beyond $r$. By the shell theorem this charge exerts no net force at $r$.
+Semiclassically, then, it does not change the electron's local speed, and so it does not change its clock; it only
+lifts the energy. The clock is set by the charge inside, the shelter by the charge outside. The shelter also
+includes the electron's own cloud beyond $r$. Exact exchange would remove that self part; the local-density
+approximation removes only part of it. For hydrogen the model removes $2.7$ of $8.1$~eV, which is the familiar
+self-interaction error, and it is why the model's hydrogen 1s clock reads $2.15$~s/day against the exact $2.30$.
+Equation~(\ref{eq:shelter}) is the one-electron virial theorem in the mean field. Froese Fischer and Godefroid give
+the corresponding orbital relations in Dirac--Hartree--Fock theory, where a potential $-Z(r)/r$ contributes a
+correction $\langle W\rangle=\langle Z'(r)\rangle$~\cite{FFG22}; shelter and exchange together are $-\langle W\rangle$, and
+the ledger splits that term by where the charge lies.
+\begin{workedexample}{the clock--shelter ledger of helium}
+Helium is the smallest atom with shelter, and in Hartree--Fock (exact exchange, non-relativistic) the self part
+cancels exactly, so every term can be computed by hand to good accuracy.
+\emph{Hand version} (both electrons in a hydrogenic 1s orbital with $Z_\text{eff}=Z-\tfrac{5}{16}=\tfrac{27}{16}$;
+1~hartree $=27.211386$~eV):
+(i) total energy $E=-Z_\text{eff}^2=-2.8477$~hartree $=-77.489$~eV;
+(ii) kinetic energy per electron $\langle T\rangle=Z_\text{eff}^2/2=1.4238$~hartree $=38.744$~eV, so the clock term is
+$-38.744$~eV, and per day each electron loses $\langle T\rangle/mc^2\times86\,400=6.551$~s;
+(iii) the repulsion between the two clouds is $J=\tfrac58Z_\text{eff}=1.0547$~hartree; for one electron the shelter
+from the other is $J/2=\tfrac{5}{16}Z_\text{eff}=0.5273$~hartree $=14.350$~eV;
+(iv) clock $+$ shelter $=-38.744+14.350=-24.39$~eV. The ledger is exact only for self-consistent orbitals, so the
+hand value is an estimate; the self-consistent one follows.
+\emph{Self-consistent version} (numerical Hartree--Fock, \texttt{we\_helium.py}): $E=-2.8616799$~hartree
+(literature $-2.8616800$), $\langle T\rangle=1.4308392$~hartree $=38.935$~eV per electron, $J=1.0257688$~hartree,
+shelter $J/2=13.956$~eV.
+\emph{The whole-atom ledger} (eq.~(\ref{eq:ledger}); non-relativistic, point nucleus, so $E_\text{inside}=0$): the
+two clock terms sum to $2\times(-38.935)=-77.870$~eV, which is the total energy $-77.8703$~eV, to $4\times10^{-5}$~eV.
+\emph{The orbital ledger:} clock $+$ shelter $=-38.935+13.956=-24.979$~eV, which is the orbital energy
+$\varepsilon_{1s}=-0.9179555$~hartree $=-24.979$~eV (to $2\times10^{-5}$~eV). The shelter cancels $35.8\%$ of the
+clock. By Koopmans' theorem the ionization energy is $-\varepsilon=24.98$~eV; the measured value is $24.587$~eV.
+\emph{Try it:} the hand version for Li$^+$ ($Z=3$, $Z_\text{eff}=2.6875$): clock $-98.27$~eV, shelter
+$J/2=22.85$~eV, estimate $\varepsilon\approx-75.4$~eV (Li$^+$'s measured ionization energy is $75.64$~eV).
+\end{workedexample}
+
+\paragraph{The computation.} Each element $Z=1$--$118$ was computed as a self-consistent relativistic atom:
+\begin{itemize}
+\item \textbf{Physics:} the radial Dirac equation for every electron, in a uniform-sphere nucleus (radii in
+  Appendix~\ref{app:num}).
+\item \textbf{Mean field:} the Hartree field of the electrons' own density plus spin-polarized local-density
+  exchange and correlation (Kohn--Sham~\cite{KohnSham}, Perdew--Zunger~\cite{PZ81}) \prov{assumed}.
+\item \textbf{Inputs:} $Z$ and the NIST ground configuration \prov{measured}; beyond $Z=103$ the configuration is a
+  prediction \prov{assumed}. Nothing is fitted to any atom.
+\item \textbf{Subshells:} each shell is split into its two $j$ subshells by statistical weight, except that the 6p
+  and 7p shells are filled $j=\tfrac12$ first (jj coupling) \prov{assumed}.
+\item \textbf{Ionization and K-shell binding:} Slater's transition state~\cite{Slater72}, the orbital energy at half
+  occupation (Janak's theorem~\cite{Janak}).
+\item \textbf{The departing electron:} one electron is removed from each of the three least-bound shells in turn, and
+  the smallest ionization energy is kept \prov{assumed}. Ion ground states that require rearranging the remaining
+  electrons ($\mathrm{V}^+$ $3d^4$, $\mathrm{Co}^+$ $3d^8$, $\mathrm{Ni}^+$ $3d^9$, $\mathrm{La}^+$ $5d^2$,
+  $\mathrm{Ce}^+$ $4f5d^2$) lie outside this rule.
+\end{itemize}
+The ledger~(\ref{eq:ledger}) is checked in the exchange-only (Dirac--Slater) version of the same atoms, where every
+interaction is homogeneous and the theorem holds identically.
+
+\subsection{Decay clocks}\label{sec:decaymethod}
+\paragraph{Radiative decay: a cube of time.} The electric-dipole emission rate
+$A=4\alpha\omega^3|\mathbf r_{fi}|^2/3c^2$, rewritten in time and nothing else, is
+\begin{equation}
+L_{E1}=\frac{1}{A}=\frac{3}{32\pi^{3}\alpha}\;\frac{T^{3}}{t_d^{\,2}},\qquad t_d=\frac{|\mathbf r_{fi}|}{c}
+\label{eq:t3}
+\end{equation}
+\prov{forced-by-mechanics}. Here $T$ is the period of the emitted light and $t_d$ is the light-crossing time of the
+transition dipole, with $|\mathbf r_{fi}|^2$ summed over final sublevels. For a p$\to$s line, $|\mathbf
+r_{fi}|^2=R^2/3$, where $R$ is the radial integral. The lifetime is thus the cube of the period divided by the square
+of the dipole time, scaled by $1/\alpha$. For one-electron ions $T\propto Z^{-2}$ and $t_d\propto Z^{-1}$, so
+$L\propto Z^{-6}/Z^{-2}=Z^{-4}$, and the excited states of heavy one-electron ions die fastest.
+\begin{workedexample}{a finite-mass hydrogen lifetime, without a fitted wavelength}
+\emph{Step 1, consistent mass.} Set $\mu=m_em_p/(m_e+m_p)$, so $\mu/m_e=0.999455679425$ and $a_\mu=\hbar/(\mu c\alpha)=5.294654095\times10^{-11}$ m.
+\emph{Step 2, energies.} $E_n=-\mu c^2\alpha^2/(2n^2)$ implies $\Delta E_{21}=3\mu c^2\alpha^2/8$, $\omega=\Delta E/\hbar$ and $T=2\pi/\omega=4.055086857\times10^{-16}$ s.
+\emph{Step 3, wavefunctions.} With $u=r/a_\mu$, $R_{10}=2a_\mu^{-3/2}e^{-u}$ and $R_{21}=a_\mu^{-3/2}u e^{-u/2}/(2\sqrt6)$, the radial integral is
+\[
+ \int_0^\infty R_{10}R_{21}r^3\,dr
+ =\frac{a_\mu}{\sqrt6}\frac{4!}{(3/2)^5}
+ =\frac{128\sqrt6}{243}a_\mu.
+\]
+\emph{Step 4, angular selection.} The p-to-s angular factor is $1/3$, so $t_d=R/(\sqrt3c)=1.315635499\times10^{-19}$ s.
+\emph{Step 5, rate and lifetime.} Substitution in eq.~(\ref{eq:t3}) gives $A=626490305.66$ s$^{-1}$ and $L=1.596193893$ ns. The reference calculation $A=626490000$ s$^{-1}$~\cite{WieseFuhr} gives $1.596194672$ ns. Their difference is $-0.0000488\%$ at the reference's printed precision; it is not an experimental uncertainty or a claim that omitted relativistic effects vanish.
+\emph{Step 6, a measurable network.} For all allowed lower states, $\Gamma_i=\sum_f A_{if}$, $L_i=1/\Gamma_i$, $B_{if}=A_{if}/\Gamma_i$. For 3p, $A_{31}=167252721.98$ and $A_{32}=22448280.35$ s$^{-1}$ give $L_{3p}=5.271453433$ ns and branches $88.1665\%$ and $11.8335\%$. A single line's inverse rate is the level lifetime only if it is the only decay channel. Forbidden E1 transitions require higher multipoles or multiphoton rates; zero E1 rate is not proof of infinite physical lifetime.
+\end{workedexample}
+
+
+\paragraph{Which seconds enter the cubic emission law?}
+Let $K=32\pi^3\alpha/3$. The displayed emission law uses a source-rest frequency, source-rest dipole $t_d=r/c$, and decay rate per source proper second. With constant $q=dt/d\tau_p$,
+\begin{align}
+ T_t&=qT_{\tau_p},& A_t&=A_{\tau_p}/q,& L_t&=qL_{\tau_p},\\
+ \boxed{A_t=Kq^2\frac{t_d^2}{T_t^3}},&&
+ \frac{A_t}{\omega_t}&=\frac{A_{\tau_p}}{\omega_{\tau_p}}.
+\end{align}
+Step one is to count the same decays: $A_tdt=A_{\tau_p}d\tau_p$. Step two is to count the same phase cycles: $\omega_tdt=\omega_{\tau_p}d\tau_p$. Step three substitutes $T_{\tau_p}=T_t/q$ into the rest formula. The surviving factor is $q^2$. At $q=2$, hydrogen's $2p$ lifetime becomes $3.192387786$ coordinate ns from $1.596193893$ proper ns. Substituting $T_t$ alone would instead give $12.769551145$ ns, four times too large. Branching fractions remain unchanged because all channel rates acquire the same $1/q$.
+For a varying lapse, use the event hazard $\Gamma_t=N\Gamma_{\tau_p}$ and
+\[
+ S(t)=\exp\left[-\int_{t_0}^{t}\Gamma_{\tau_p}(\tau_p(t'))N(t')\,dt'\right].
+\]
+Here $2\pi/\omega_t$ is an instantaneous period; a finite cycle interval must be integrated if $N$ changes within the cycle. Photon reception additionally needs the propagation and Doppler map. These are corrections to the use of the existing E1 law, not a new emission mechanism.
+
+\paragraph{Alpha decay: the Sommerfeld count.} An alpha particle (charge $Z_2=2$) with asymptotic speed $\beta c$
+escapes a daughter nucleus of charge $Z_1$ and mass number $A_d$ through the Coulomb barrier. It does so after
+$e^{2G}$ ticks of a nuclear clock $t_a=2R/\beta c$~\cite{Gamow,GurneyCondon}:
+\begin{equation}
+t_{1/2}=\ln2\;t_a\,e^{2G},\qquad 2G=4\eta\Big[\arccos\sqrt{x}-\sqrt{x(1-x)}\Big]\xrightarrow{R\to0}2\pi\eta,
+\qquad \eta=\frac{Z_1Z_2\,\alpha}{\beta}.
+\label{eq:gamow}
+\end{equation}
+Here $x=R/b$, and $b=Z_1Z_2e^2/(4\pi\varepsilon_0Q)$ is the classical turning radius. The Sommerfeld number $\eta$
+is the Coulomb speed divided by the particle's speed; for a bound electron on a circular Sommerfeld orbit it equals
+$n$. We take the textbook radius $R=1.2\,(A_d^{1/3}+4^{1/3})$~fm and the assault time at the asymptotic speed
+\prov{assumed}.
+\begin{workedexample}{the Gamow half-life of U-238, step by step}
+\emph{Inputs.} Daughter Th-234: $Z_1=90$, $A_d=234$; alpha: $Z_2=2$. Decay energy from AME2020 masses,
+$Q=4.2699$~MeV (see the erratum in Appendix~\ref{app:alpha}). Atomic masses $M(^4\text{He})=4.002603$~u,
+$M(^{234}\text{Th})=234.043600$~u, $1~\text{u}=931.494$~MeV; $e^2/4\pi\varepsilon_0=1.439965$~MeV\,fm.
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=0pt,topsep=2pt]
+\item Reduced mass: $\mu c^2=\dfrac{4.002603\times234.043600}{238.046203}\times931.494=3665.71$~MeV.
+\item Speed: $\beta=\sqrt{2Q/\mu c^2}=\sqrt{8.5397/3665.71}=0.048266$.
+\item Sommerfeld number: $\eta=Z_1Z_2\alpha/\beta=180\times0.0072974/0.048266=27.2142$ (so $2\pi\eta=170.99$).
+\item Radius: $R=1.2\,(234^{1/3}+4^{1/3})=1.2\,(6.16224+1.58740)=9.29957$~fm.
+\item Turning radius: $b=Z_1Z_2\times1.439965/Q=180\times1.439965/4.2699=60.7031$~fm; $x=R/b=0.153198$.
+\item The bracket: $\arccos\sqrt{x}=\arccos0.391405=1.168639$; $\sqrt{x(1-x)}=0.360178$; difference $0.808461$.
+\item Gamow exponent: $2G=4\eta\times0.808461=4\times27.2142\times0.808461=88.0064$; $e^{2G}=1.6622\times10^{38}$.
+\item Nuclear clock: $t_a=2R/\beta c=2\times9.29957\times10^{-15}/(0.048266\times2.99792\times10^{8})=1.28537\times10^{-21}$~s.
+\item Half-life: $t_{1/2}=\ln2\times1.28537\times10^{-21}\times1.6622\times10^{38}=1.481\times10^{17}$~s
+  $=4.693\times10^{9}$~yr.
+\end{enumerate}
+Measured: $4.463\times10^{9}$~yr, so $\log_{10}(4.693/4.463)=+0.02$ decades. Note how much the
+exponent dominates: the alpha particle strikes the barrier $e^{2G}\approx10^{38.2}$ times before escaping, each strike
+lasting about one Compton time of the electron. \emph{Try it:} Po-212 (daughter Pb-208, $Z_1=82$, $Q=8.9542$~MeV):
+$\mu c^2=3658.00$~MeV, $\beta=0.069969$, $\eta=17.1042$, $R=9.01487$~fm, $b=26.3736$~fm, $x=0.341814$, bracket
+$0.472031$, $2G=32.2949$, $t_a=8.595\times10^{-22}$~s, $t_{1/2}=6.32\times10^{-8}$~s against $2.94\times10^{-7}$~s
+measured ($-0.67$ decades). Roughly doubling $Q$ (with $Z_1$ falling from 90 to 82) lowers $\eta$ by $37\%$ and
+the half-life by 24 orders of magnitude.
+\end{workedexample}
+
+\subsection{Error metric}
+The first edition's eq.~(28) is kept, but errors are reported signed. Grading targets are literature values, and
+none is used as an input. Some are measurements: the deuterium line, the X-ray lines, the K-shell binding energies, the alkali lifetimes and the half-lives. Hydrogen's 2p lifetime is a theoretical reference value. Others are NIST reference values: the ionization energies, which for H and He$^+$
+come from QED theory anchored to spectroscopy.
+\begin{workedexample}{a signed error}
+Signed error $=(\text{prediction}-\text{reference})/\text{reference}$. For hydrogen's ionization energy, the
+Dirac phase-response atom gives $13.598468301$~eV and NIST gives $13.598434599702$~eV:
+$(13.598468301-13.598434599702)/13.598434599702=3.37013\times10^{-5}/13.5984346=+2.478\times10^{-6}=+2.478$~ppm. The
+sign says the prediction is too deep, which is the direction the Lamb shift corrects. \emph{Try it:} Bohr's
+$13.598287264$~eV gives $-10.835$~ppm; the sign flips because the non-relativistic atom is too shallow.
+\end{workedexample}
+
+%=====================================================================
+\section{Results: one-electron atoms}
+\subsection{\texorpdfstring{Hydrogen, deuterium, He$^+$ and U$^{91+}$}{Hydrogen, deuterium, He+ and U91+}}
+Table~\ref{tab:onee} and Figure~\ref{fig:onee} compare the non-relativistic (Bohr) atom with the Dirac phase-response atom of
+eq.~(\ref{eq:rate}), using reduced masses and CODATA constants. The remaining discrepancies include radiative QED, recoil beyond the reduced-mass approximation, and nuclear structure. A clock relabelling alone supplies none of these corrections. The Lamb shifts used are the measured 1S
+shifts of hydrogen ($8172.9$~MHz) and deuterium ($8183.8$~MHz)~\cite{Weitz}. For He$^+$ the hydrogen value is scaled
+by the leading-order QED law $Z^4[\ln(Z\alpha)^{-2}-\ln k_0+\tfrac{19}{30}]$, with the 1S Bethe logarithm
+$\ln k_0=2.984$.
+
+\begin{table}[h]\centering\small
+\caption{One-electron atoms with zero free parameters. Errors are prediction minus reference.}\label{tab:onee}
+\begin{tabular}{lcccc}
+\toprule
+target (reference) & Bohr & Dirac response & Lamb shift & after it\\
+\midrule
+H ionization, 13.5984346 eV (NIST) & $-10.83$ ppm & $+2.48$ ppm & $2.49$ ppm & $-0.01$ ppm\\
+He$^+$ ionization, 54.4177655 eV (NIST) & $-45.08$ ppm & $+8.18$ ppm & $8.10$ ppm & $+0.08$ ppm\\
+D Ly$\alpha$ 1S--2P$_{3/2}$, 121.53375 nm~\cite{Herzberg} & $+13.38$ ppm & $-3.26$ ppm & $-3.32$ ppm & $+0.05$ ppm\\
+U$^{91+}$ 1s binding~\cite{Gumberidze} & $-12.64\%$ & $+0.35\%$ & $0.35\%$ & by definition\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{workedexample}{the hydrogen row of Table~\ref*{tab:onee}, column by column}
+\emph{Reduced mass.} $m_p/m_e=1836.152673426$, so $\mu/m=1/(1+1/1836.152673426)=0.9994556794$.
+\emph{Bohr column.} $B=(\mu/m)\,R_\infty hc=0.9994556794\times13.605693123=13.598287264$~eV; error
+$(13.598287264-13.598434600)/13.598434600=-10.835$~ppm.
+\emph{Proper-time column.} $B=(\mu/m)\,mc^2(1-\sqrt{1-\alpha^2})=0.9994556794\times13.605874258=13.598468301$~eV;
+error $+2.478$~ppm (the signed-error example in Section~\ref{sec:method}).
+\emph{Lamb-shift column.} The measured 1S Lamb shift is $8172.874$~MHz; times $h$,
+$8172.874\times10^{6}\times4.135667696\times10^{-15}=3.380029\times10^{-5}$~eV, which is $2.486$~ppm of the binding.
+\emph{After it.} QED raises the 1S level, so it reduces the binding:
+$13.598468301-0.000033800=13.598434501$~eV, error $-0.007$~ppm. \emph{Try it:} redo the row with $\mu/m=1$ (an
+infinitely heavy proton); the Bohr error becomes $+534$~ppm, because the reduced mass is a far larger effect than
+relativity in hydrogen.
+\end{workedexample}
+\begin{workedexample}{scaling the Lamb shift from H to He$^+$}
+The leading-order QED law is $\Delta E_\text{Lamb}\propto Z^4\,[\ln(Z\alpha)^{-2}-\ln k_0+\tfrac{19}{30}]$, with the
+1S Bethe logarithm $\ln k_0=2.984128$.
+H: $\ln(\alpha^{-2})=9.840487$, bracket $=9.840487-2.984128+0.633333=7.489693$.
+He$^+$: $\ln((2\alpha)^{-2})=9.840487-\ln4=8.454193$, bracket $=6.103398$.
+Scale factor $=2^4\times6.103398/7.489693=13.03850$, so the He$^+$ shift is
+$13.03850\times3.380029\times10^{-5}=4.40705\times10^{-4}$~eV $=8.099$~ppm of $54.4177655$~eV.
+The Dirac energy error $+8.178$~ppm minus $8.099$~ppm leaves $+0.079$~ppm.
+\emph{Why the residual ratio is 4.17 and not 4:} the Dirac parts are $-13.313$ and $-53.255$~ppm (ratio $4.0002$),
+but the Lamb shift cancels $18.7\%$ of the Dirac part in H and $15.2\%$ in He$^+$, since its bracket shrinks with $Z$.
+\end{workedexample}
+
+\paragraph{Herzberg's deuterium line.} Herzberg~\cite{Herzberg} measured the unresolved deuterium Lyman-$\alpha$
+doublet at $1215.3378\pm0.0003$~\AA\ and reported a ground-state Lamb shift of $0.262\pm0.038$~cm$^{-1}$. A $-0.0003$~\AA\
+profile correction gives $1215.3375$~\AA\ for the 1S--2P$_{3/2}$ component, as reconstructed in~\cite{PFinsight}.
+Equation~(\ref{eq:rate}), with the reduced mass, gives $82\,281.939$~cm$^{-1}$ for this transition, the Dirac value
+of that analysis. The $0.268$~cm$^{-1}$ gap to Herzberg's line is his ground-state Lamb shift. Adding the measured 1S
+Lamb shift~\cite{Weitz} closes it to $+0.05$~ppm, within his $\pm0.0003$~\AA\ ($\pm0.25$~ppm).
+\begin{workedexample}{Herzberg's deuterium line}
+\emph{Reduced mass:} $m_d/m_e=3670.482967655$, $\mu/m=0.9997276305$.
+\emph{The line} is a difference of two rates (eq.~(\ref{eq:binding})): 2p$_{3/2}$ rate $0.999993343558540$, 1s
+rate $0.999973373968303$, difference $1.996959024\times10^{-5}$, so
+$\hbar\omega=(\mu/m)\,mc^2\times1.996959024\times10^{-5}=10.201660278$~eV. (As with the fine structure, keep 15
+digits in the rates.)
+In wavenumbers, divide by $hc=1.239841984\times10^{-4}$~eV\,cm: $82\,281.9392$~cm$^{-1}$, i.e.\
+$\lambda=121.533353$~nm.
+\emph{The reference:} $\lambda=121.53375$~nm is $82\,281.6707$~cm$^{-1}$; the gap is $0.2685$~cm$^{-1}$.
+\emph{The Lamb shift:} $8183.807$~MHz $\times h=3.384551\times10^{-5}$~eV $=0.27298$~cm$^{-1}$. It lifts the 1S level and
+so shortens the line: $82\,281.9392-0.2730=82\,281.6662$~cm$^{-1}$, $\lambda=121.533757$~nm, $+0.054$~ppm from
+Herzberg's value. \emph{Try it:} with Bohr's line, $\tfrac34(\mu/m)R_\infty hc$, the wavelength is
+$121.535376$~nm, $+13.4$~ppm: relativity alone is worth $16.6$~ppm on this line.
+\end{workedexample}
+
+\paragraph{U$^{91+}$.} U$^{91+}$ sets a scale rather than a test: its measured quantity is the Lamb shift itself,
+$460.2\pm4.6$~eV~\cite{Gumberidze}, defined against this very Dirac value. Bohr misses $12.6\%$ of the binding of the
+heaviest one-electron atom measured. The Dirac phase-response atom (point nucleus) misses $0.35\%$, which is the whole
+measured Lamb shift. Of that, about $0.15\%$ is the finite size of the nucleus and about $0.2\%$ is QED.
+\begin{workedexample}{U$^{91+}$, where relativity is not a correction}
+$Z\alpha=92\times0.0072973526=0.671356$; $\mu/m=0.999997695$.
+\emph{Bohr:} $(\mu/m)(Z\alpha)^2mc^2/2=0.999997695\times0.450719\times255\,499.48=115\,158.32$~eV.
+\emph{Proper time:} $(\mu/m)\,mc^2(1-0.741134627)=132\,279.63$~eV.
+\emph{Reference:} the measured Lamb shift $460.2\pm4.6$~eV is defined against this Dirac value, so the reference
+binding is $132\,279.63-460.2=131\,819.43$~eV.
+\emph{Errors:} Bohr $-12.639\%$; proper time $+0.349\%$. Of the $460$~eV, $193.8$~eV is the finite nucleus
+(Worked example~\ref{we:nucvol}) and the rest is QED; theory gives $463.8$~eV in total~\cite{YerokhinShabaev}.
+\emph{Try it:} the same steps for Au$^{78+}$ ($Z=79$) give a Bohr binding of $84\,913$~eV and a Dirac binding of
+$93\,460$~eV (infinitely heavy nucleus): relativity adds $10.1\%$.
+\end{workedexample}
+
+\paragraph{The earlier residuals.} The non-relativistic residuals are now fully explained. Their Dirac part is
+$-13.31$~ppm in H and $-53.25$~ppm in He$^+$, a ratio of $4.000=Z^2$. The Lamb shift grows as
+$Z^4\ln(Z\alpha)^{-2}$, a little more slowly than the Dirac term's $Z^4$, so it cancels $19\%$ of the Dirac term in H
+but only $15\%$ in He$^+$. Dirac plus Lamb therefore predicts the He$^+$/H residual ratio as $4.17$; the reference
+values give $4.16$.
+
+\begin{figure}[t]\centering
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{f3_onee.pdf}\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{f2_clockZ.pdf}\end{minipage}
+\caption{Left: one-electron predictions against reference values; the Dirac phase-response atom leaves only the Lamb shift.
+Right: $\dtdts$ across the table for a point nucleus. The Dirac 1s clock stops at $Z\alpha=1$. The non-relativistic
+curve does not stop within the table (it would reach zero only at $Z\approx194$). Markers: gold, mercury and lead,
+whose 1s clocks run at $80\%$--$82\%$ speed.}\label{fig:onee}
+\end{figure}
+
+\subsection{X-ray lines of real atoms}
+Moseley's law~\cite{Moseley}, read as a difference of clock rates, is
+$\mathrm{K}\alpha_1=mc^2[\dtdts_{2p_{3/2}}-\dtdts_{1s}]$ at $Z-1$, with Moseley's screening $\sigma=1$
+\prov{assumed}. Against 32 K$\alpha_1$ lines from Al to U~\cite{XDB}, the RMS error falls from $5.71\%$
+(Bohr/Moseley) to $1.05\%$ (Figure~\ref{fig:xray}a). The 32 elements plotted are Al, Si, Ca, Ti, Cr--Zn, Ge, Zr,
+Mo, Rh--Cd, Sn, I, Ba, Nd, Gd, Yb, Ta, W, Pt--Hg, Pb, Bi and U. Over all 80 K$\alpha_1$ lines from Al to U in the
+same table the figures are $6.34\%$ and $1.09\%$, with residuals from $-0.92\%$ to $+1.53\%$, so the subset is
+representative. Moseley's straight line bends away from the data as $Z$ grows,
+by $14\%$ at uranium, and that bend is the mass-response deficit the non-relativistic law leaves out. The remainder,
+$-0.9\%$ to $+1.5\%$ and mostly $+0.4\%$ to $+1.5\%$, reflects outer-electron screening. The K$\alpha$ doublet is a
+purely relativistic effect: the non-relativistic atom predicts a splitting of exactly zero at every $Z$. With
+Sommerfeld's doublet screening $\sigma=3.5$ \prov{assumed}, it comes out within $0.66\%$ for $Z\ge40$, over
+splittings from 84 to 3774~eV (Figure~\ref{fig:xray}b). Below $Z\approx30$ a single screening constant fails ($-14\%$
+at Al).
+\begin{workedexample}{molybdenum's K$\alpha$ lines}
+\emph{Measured} (X-ray Data Booklet, Table 1-2): K$\alpha_1=17\,479.34$~eV, K$\alpha_2=17\,374.3$~eV, doublet
+$105.04$~eV. Mo has $Z=42$, so with $\sigma=1$ the effective charge is $Z-1=41$.
+\emph{Moseley (Bohr):} $\tfrac34R_\infty hc\,(Z-1)^2=0.75\times13.605693\times1681=17\,153.38$~eV, error $-1.86\%$.
+\emph{Proper time:} $Z_\text{eff}\alpha=41\times0.0072973526=0.299191$.
+2p$_{3/2}$ is circular, so its rate is $\sqrt{1-(0.299191/2)^2}=0.988747247$; 1s rate
+$\sqrt{1-0.299191^2}=0.954193101$. K$\alpha_1=mc^2(0.988747247-0.954193101)=510\,998.95\times0.034554146=17\,657.13$~eV,
+error $+1.02\%$.
+\emph{The doublet,} with $\sigma=3.5$: $Z_\text{eff}=38.5$, $Z_\text{eff}\alpha=0.280948$.
+2p$_{1/2}$: root $\sqrt{1-0.280948^2}=0.959722970$, $D=1+0.959722970=1.959722970$,
+$(0.280948/1.959722970)^2=0.020552410$, rate $=1/\sqrt{1.020552410}=0.989879531$.
+2p$_{3/2}$: rate $\sqrt{1-(0.280948/2)^2}=0.990084363$.
+Doublet $=mc^2(0.990084363-0.989879531)=104.67$~eV, error $-0.35\%$. A non-relativistic atom gives exactly zero.
+\emph{Try it:} silver ($Z=47$, measured K$\alpha_1=22\,162.92$~eV): $Z_\text{eff}\alpha=46\alpha=0.335678$, and
+the same two square roots give $22\,401$~eV, $+1.07\%$.
+\end{workedexample}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{f4_xray.pdf}
+\caption{(a) K$\alpha_1$ residuals, Bohr/Moseley against proper time. (b) The K$\alpha$ doublet, which is zero in any
+non-relativistic atom. Line energies from the X-ray Data Booklet, Table~1-2.}\label{fig:xray}
+\end{figure}
+
+%=====================================================================
+\section{Results: all 118 elements}\label{sec:table}
+\subsection{The whole-atom ledger}
+For every element from hydrogen to oganesson, the exchange-only Dirac--Slater atom satisfies eq.~(\ref{eq:ledger})
+to $1.1\times10^{-7}$ or better, with a nuclear-volume term of at most $0.6\%$ (oganesson). The total energy of each
+of these atoms is the sum of its electrons' mass-response deficits plus that term. The closure checks an identity of
+the model; it is not a measure of the model's accuracy. With correlation included, the identity picks up a residual
+from the correlation functional, which is not homogeneous: $2.5\%$ of the total for hydrogen, $0.5\%$ for nitrogen,
+and about $3\times10^{-4}$ by gold.
+
+\subsection{Ionization and K-shell binding}
+Figure~\ref{fig:ie} and Appendix~\ref{app:table} compare the computed first ionization energies with the reference
+values. Over the 99 elements with a NIST reference value that is not merely an estimate, the RMS error is $5.0\%$ and
+the median absolute error is $3.2\%$. For hydrogen the NIST value is QED theory anchored to spectroscopy. The rule for
+the departing electron gives the known departing shell where one exists. Lutetium, hafnium, yttrium and palladium
+lose a d electron (Lu$^+$ is $4f^{14}6s^2$), and actinium, protactinium, uranium, neptunium and curium lose a 6d. The
+N/O inversion of the half-filled shell is reproduced; the P/S and As/Se inversions are not.
+
+The largest misses, $8$--$20\%$, are transition metals: Ni, Cr, Cu, Co, Pd, Nb, Pt, Ag, Ru, Mo and Rh. Local-density
+exchange is known to misplace the balance between d and s electrons. For nickel most of the $+19.5\%$ has a second
+cause: its true ion ground state ($3d^9$) requires rearranging the remaining electrons, which the one-electron removal
+cannot reach. For $Z=104$--$118$ no measurement exists, and the comparison is with theoretical estimates (marked
+$\dagger$ in Appendix~\ref{app:table}).
+
+K-shell binding across the 83 elements from neon to uranium~\cite{XDB} agrees to $0.46\%$ RMS, with a mean of
+$+0.42\%$ (Figure~\ref{fig:k}, left). Above $Z\approx40$ the residual rises smoothly to $+0.63\%$ at uranium. That is
+the size and sign expected from the Breit interaction and QED, which reduce K-shell binding by a few hundred eV at
+uranium and are absent from a Dirac mean field. Below $Z\approx40$, where those effects are ${\lesssim}0.1\%$, the
+residual reaches $+1.2\%$ (sodium). There it mainly reflects the comparison itself: the Data Booklet references
+metals to the Fermi level rather than to a free atom's vacuum level, and the transition-state treatment adds its own
+error. For H and He the K-shell binding is the first ionization energy.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{f5_ie.pdf}
+\caption{First ionization energies for all 118 elements, computed with no per-atom parameters, against NIST reference
+values ($Z\le108$) and theoretical estimates (crosses; $Z\ge109$ and the NIST estimates).}\label{fig:ie}
+\end{figure}
+\begin{figure}[t]\centering
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{f6_k.pdf}\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{f7_ledger.pdf}\end{minipage}
+\caption{Left: K-shell binding energies against the X-ray Data Booklet. Right: the clock-plus-shelter ledger of the
+4s and 3d$_{5/2}$ orbitals of calcium and scandium, in the spin-up channel of each neutral atom's self-consistent
+potential. Calcium's 3d is evaluated unoccupied in calcium's own field.}\label{fig:k}
+\end{figure}
+
+\subsection{What the ledger shows}
+The ledger of eq.~(\ref{eq:shelter}) has the same shape across the table. The ionizing electron has an effective deficit between
+about one second (lithium's 2s) and 36~seconds (copernicium's 6d) of effective phase-clock deficit per coordinate day, half to fifteen times the
+exact hydrogen value of $2.30$~s. It dips through the core, where the enclosed charge is large. What makes it loosely
+held is shelter: the potential of the charge lying outside it cancels about two-thirds to three-quarters of its clock
+term for the alkali s electrons ($66\%$ for Li to $76\%$ for Fr), and up to $97\%$ for palladium's 4d. The
+exchange--correlation term is not small either; for the ionizing electron its median size is half of $|\varepsilon|$.
+The binding of the outer electron is therefore a small residue of a large clock term and a large shelter term, with a smaller exchange--correlation term, which is why chemistry is so sensitive.
+
+The ledger also shows what orders calcium's 4s and 3d orbitals. In calcium's field the 3d is the \emph{slower} clock
+of the two. Its clock term, $-55.2$~eV, is $3.05$ times the 4s's $-18.1$~eV, because it sits deeper, at $\langle
+r\rangle=2.3$ against $4.0$~bohr. But $94\%$ of that clock is sheltered, against $75\%$ for the 4s, so the 4s orbital
+lies $1.7$~eV lower (Figure~\ref{fig:k}, right). The ordering of the two orbital energies is set by shelter, not by
+the clock. Which orbitals are occupied is decided by total energies, not orbital energies alone. In scandium the
+occupied 3d still lies $0.75$~eV above the 4s (spin-up channel), the familiar 4s/3d paradox, which the ledger describes but does not
+resolve; for its resolution through total energies and the repulsion within the d shell, see~\cite{Schwarz}.
+
+At the heavy end, the 1s clock of oganesson loses $11.3$~hours per day. From rutherfordium to copernicium the 7s is
+pulled inward where clocks are slow. In this model the 6d is the electron that ionizes in every one of them except
+bohrium, where 7s wins by $0.1$~eV. This is a prediction; none of these ions has been measured.
+
+%=====================================================================
+\section{Results: the decay clocks}\label{sec:decay}
+\subsection{Spontaneous emission and the cube of the period}
+A finite-mass Coulomb calculation predicts the energies and dipoles together; no measured period or lifetime is fitted. The general normalized radial function is
+\[
+ R_{nl}(r)=\left(\frac2{na_\mu}\right)^{3/2}
+ \sqrt{\frac{(n-l-1)!}{2n(n+l)!}}\,e^{-x/2}x^lL_{n-l-1}^{2l+1}(x),\quad x=\frac{2r}{na_\mu}.
+\]
+For each pair, integrate $R_{n_fl_f}R_{n_il_i}r^3$; multiply its square by $l_i/(2l_i+1)$ for $l_f=l_i-1$, or $(l_i+1)/(2l_i+1)$ for $l_f=l_i+1$, and divide by $c^2$ to obtain $t_d^2$. Evaluate $A_{if}$ and sum the channels. The results are:
+\begin{center}\begin{tabular}{lrrr}\toprule
+State & Predicted ns & Reference ns & Difference (\%)\\\midrule
+2p & 1.596193893 & 1.596194672 & $-0.0000488$\\
+3s & 158.388771912 & 158.370682419 & $+0.0114222$\\
+3p & 5.271453433 & 5.271536864 & $-0.0015827$\\
+3d & 15.467653507 & 15.467664847 & $-0.0000733$\\\bottomrule
+\end{tabular}\end{center}
+References are advanced theoretical rates from Wiese and Fuhr~\cite{WieseFuhr}, Table 6, not four new measurements. Displayed digits make the calculation reproducible; reference precision and model approximations limit physical accuracy. The maximum difference is $0.012\%$. Degenerate Coulomb energies for 3s, 3p and 3d yield very different lifetimes: energy or a single clock rate cannot replace the allowed-transition network. This is predictive established E1 physics expressed in temporal variables, not evidence of an additional time dimension.
+
+For the alkali resonance lines (Table~\ref{tab:t3}), the dipole comes from the computed atoms and the period from the
+measured line. Each of the ground and excited states is solved self-consistently. The predicted lifetimes land within
+$+0.6\%$ (Li), $+1.1\%$ (Na), $-3.9\%$ (K), $-8.0\%$ (Rb) and $-8.1\%$ (Cs) of the NIST Handbook
+values~\cite{NISThandbook}. The Handbook's Rb value is older; more recent measurements are closer to $26.2$~ns, which
+would move Rb to about $-5\%$~\cite{VolzSchmoranzer}. The heavy-alkali shortfall is core polarization, which a mean field omits. Because the
+period enters cubed, a $3\%$ error in the line energy becomes a $9\%$ error in the lifetime. That is why the fully
+computed version, which uses the model's own period, drifts by up to $-18\%$. Figure~\ref{fig:t3} shows the $Z^{-4}$
+law for one-electron ions, from nanoseconds in hydrogen to 7~attoseconds in the heaviest ions. Neutral atoms' valence
+lifetimes do not follow it; the alkalis all sit at 16--31~ns.
+
+\begin{table}[h]\centering\small
+\caption{The cube law against reference lifetimes. $R$: radial dipole integral (bohr); $T$: measured period (fs);
+$t_d=R a_0/(\sqrt3\,c)$ (as); lifetimes in ns; error uses the measured $T$.}\label{tab:t3}
+\begin{tabular}{lccccccc}
+\toprule
+line & $R$ & $T$ & $t_d$ & $L$ (meas.\ $T$) & $L$ (model $T$) & $L$ (NIST) & error \%\\
+\midrule
+Li 2p$_{3/2}$ & 4.050 & 2.238 & 0.413 & 27.27 & 28.69 & 27.10 & $+$0.6 \\
+Na 3p$_{3/2}$ & 4.295 & 1.965 & 0.438 & 16.42 & 14.57 & 16.23 & $+$1.1 \\
+K 4p$_{3/2}$ & 5.130 & 2.557 & 0.523 & 25.35 & 23.03 & 26.39 & $-$3.9 \\
+Rb 5p$_{3/2}$ & 5.319 & 2.603 & 0.542 & 24.86 & 22.05 & 27.03 & $-$8.0 \\
+Cs 6p$_{3/2}$ & 5.715 & 2.843 & 0.582 & 28.07 & 25.64 & 30.53 & $-$8.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{f8_t3.pdf}\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{f9_alpha.pdf}\end{minipage}
+\caption{Left: the earlier nonrelativistic scaling illustration (its hydrogen point predates the finite-mass benchmark above). One-electron-ion lifetimes, with their periods and dipole times, the $Z^{-4}$ guide, and
+reference lifetimes (open circles) with cube-law predictions (dots). Right: alpha-decay half-lives from
+eq.~(\ref{eq:gamow}) with $r_0=1.2$~fm and no fitted constant, against measurement; the band is $\pm1$
+decade.}\label{fig:t3}
+\end{figure}
+
+\paragraph{\texorpdfstring{Where the first edition's $t_3$ may live.}{Where the first edition's t3 may live.}}
+\open\ The fine-structure constant $\alpha$ enters eq.~(\ref{eq:t3}) exactly once, as the coupling between the
+period's cube and the dipole's square. That is the role the first edition gave $t_3$. Its ``Scramble Zone'',
+picoseconds to nanoseconds, is also where optical spontaneous emission sits: $1.6$~ns for hydrogen, $16$--$31$~ns for
+the alkalis. The E1 cubic frequency factor follows from the vacuum photon density of states ($\omega^2$) and the one-photon field normalization ($\omega$). Radiation reaction has a related classical third derivative, but that is not a derivation of every atomic lifetime. The scaling $\omega L\propto\alpha^{-3}$ applies to a specified Coulomb family, not every transition in every atom. Neither occurrence establishes three physical time dimensions.
+
+\subsection{Alpha decay}
+Across 35 even-even emitters from Te-106 to Og-294 (Appendix~\ref{app:alpha}), eq.~(\ref{eq:gamow}) with
+$r_0=1.2$~fm and no emitter-specific fit predicts half-lives spanning 29.8 decades. The RMS error is $0.55$ decades and the
+mean offset is $-0.39$ decades. The absolute level depends on the assumed radius: $r_0=1.15$, $1.25$ and $1.3$~fm give
+RMS errors of $0.46$, $1.11$ and $1.70$ decades. The scatter about a single overall offset does not: it stays at
+$0.37$--$0.46$ decades for $r_0$ between $1.15$ and $1.3$~fm. One overall constant, standing for the alpha-formation
+probability, gives $0.40$ decades at $r_0=1.2$~fm \prov{fitted}, while the unfitted calculation retains the stated offset and radius sensitivity. Po-210 is the one
+outlier, at $-1.6$ decades raw and $-1.2$ after the offset. It sits on the $N=126$ shell closure, where alpha particles
+are known to form less readily. The nuclear clock $t_a\approx10^{-21}$~s is of the same order as the electron's
+Compton period, and each half-life is that tick multiplied by $e^{2G}$, between $10^{14}$ and $10^{44}$ ticks.
+
+\subsection{The radioactive edge of the table}
+Appendix~\ref{app:nuc} lists the longest-lived isotope of every element with no stable isotope
+\prov{measured}~\cite{NUBASE}. Half-lives run from $2\times10^{19}$~years (Bi-209) down to under a millisecond
+(Og-294). For the alpha emitters among them, the ratio $Z\alpha/\beta$ that sets an atom's clock also sets the decay:
+the decay energy $Q$ grows beyond uranium, $\beta$ grows with it, the Sommerfeld number falls, and $e^{2\pi\eta}$
+collapses. Tc, Pm, At, Fr and Ac decay instead by electron capture or $\beta$ decay, and Lr, Rf and Ds by fission.
+
+%=====================================================================
+\section{The atom as a test of the temporal framework}\label{sec:framework-test}
+The Chronowave Temporal Framework makes claims about clocks that go beyond this paper's premise, and its interactive
+companion, the Temporal Engine, already rules on several of them. Two can be settled on the atom with the data used
+above: the framework's cubic time-dilation law and its static temporal volume. Table~\ref{tab:map} maps the
+framework's claims onto the atom. The rest of this section measures the dilation exponent from one-electron spectra
+(Section~\ref{sec:clocklaw}), separates the atom's slow clocks from gravity's (Section~\ref{sec:twoclocks}), locates
+$\alpha$ among the atom's clocks (Section~\ref{sec:alphatime}) and states what the atom says about the temporal volume
+(Section~\ref{sec:nc}).
+
+\begin{table}[h]\centering\small
+\caption{Framework claims and their atomic counterparts. Module numbers refer to the Temporal Engine.}\label{tab:map}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\toprule
+framework claim & in the atom & verdict here\\
+\midrule
+the temporal atom, $E=mc^2\dtdts$ (Module~VIII) & eq.~(\ref{eq:premise}), exact for $1/r$ by
+eqs.~(\ref{eq:virial}) and~(\ref{eq:hf}) & holds (Sections~\ref{sec:method}--\ref{sec:table})\\
+cubic dilation, $d\tau/dt=(1-\beta^2)^{1/3}$ (Module~VI) & a conditional spectral model with $\beta=Z\alpha/n$ &
+excluded as a clock law, $|k-\tfrac12|<1.9\times10^{-8}$ (Section~\ref{sec:clocklaw})\\
+the same law in gravity, $d\tau/dt=(1-r_s/r)^{k}$ (Module~XI) & atomic and orbiting clocks compared &
+one law for rates, not for energies (Section~\ref{sec:twoclocks})\\
+$\alpha$ carried by a third time $t_3$ (first edition) & $\alpha=t_C/(a_0/c)$, a ratio of clocks &
+\open\ (Section~\ref{sec:alphatime})\\
+a static temporal volume, $n_c=0$ (Module~IX) & $A=V_T^{-1/2}$; the constancy of $\alpha$ &
+consistent (Section~\ref{sec:nc})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The clock law, read off the spectrum}\label{sec:clocklaw}
+Module~VI proposes the cube-root factor $\gamma_{\text{cubic}}=(1-v^2/c^2)^{-1/3}$.
+Write the family as
+\begin{equation}
+\frac{d\tau}{dt}=\big(1-\beta^2\big)^{k},\qquad k=\tfrac12\ \text{(special relativity)},\qquad k=\tfrac13\ \text{(cubic)}.
+\label{eq:clocklaw}
+\end{equation}
+Module~XI contains a restricted exponent comparison using four redshift anchors. Its quoted precision is conditional on the anchor construction and uncertainty model and is not a new raw-clock measurement in this revision. A rotating-geoid comparison likewise requires the gravitational and kinematic contributions to be modeled together. The kinematic exponent has also been measured directly, and far more
+precisely, with moving clocks: in an Ives--Stilwell experiment, ${}^7$Li$^+$ ions stored at $\beta=0.338$ confirmed
+$\gamma\sqrt{1-\beta^2}=1$ to $2.3\times10^{-9}$~\cite{Botermann}. Under eq.~(\ref{eq:clocklaw}) the dilation factor is
+$(1-\beta^2)^{-k}$, so that product becomes $(1-\beta^2)^{1/2-k}$, and
+\begin{equation}
+|k_{\text{kin}}-\tfrac12|<\frac{2.3\times10^{-9}}{|\ln(1-\beta^2)|}=1.9\times10^{-8}.
+\label{eq:storagering}
+\end{equation}
+The atom adds a model-dependent spectral constraint inside bound states, at speeds up to $\beta=0.67$ for the 1s electron of
+U$^{91+}$ (the GNSS clocks of Module~VI move at $\beta\approx1.3\times10^{-5}$), but it is about $5000$ times less
+precise.
+\begin{workedexample}{the storage-ring bound on $k$}
+$\beta=0.338$, so $\beta^2=0.114244$ and $|\ln(1-\beta^2)|=0.121314$. A departure $k-\tfrac12$ shifts
+$\gamma\sqrt{1-\beta^2}$ by $(k-\tfrac12)\times0.121314$, and the experiment allows $2.3\times10^{-9}$:
+$|k-\tfrac12|<2.3\times10^{-9}/0.121314=1.90\times10^{-8}$. For the cubic law,
+$\gamma\sqrt{1-\beta^2}=(1-\beta^2)^{1/6}=0.979984$, a $2.0\%$ departure, $8.7\times10^{6}$ times what the experiment
+allows. \emph{Try it:} the same precision at $\beta=0.064$ would bound $k$ only to $5.6\times10^{-7}$, because
+$|\ln(1-\beta^2)|$ falls as $\beta^2$; high speed is what makes the test sharp.
+\end{workedexample}
+
+\paragraph{The derivation.} Apply the premise $E=E_0\dtdts$ to an electron on the circular Sommerfeld orbit $n$, whose
+speed is $\beta=Z\alpha/n$, and let its clock obey eq.~(\ref{eq:clocklaw}):
+\begin{equation}
+E_n=E_0\,(1-x)^{k},\qquad B_n=E_0\big[1-(1-x)^{k}\big],\qquad x=\Big(\frac{Z\alpha}{n}\Big)^{2}.
+\label{eq:clockfamily}
+\end{equation}
+At $k=\tfrac12$ and $E_0=mc^2$ this is exactly the Dirac circular level of eq.~(\ref{eq:rate}), so the family contains
+the true spectrum. For $k\neq\tfrac12$ the rest energy $E_0$ has to be chosen, and there are two readings.
+\begin{itemize}
+\item \emph{Reading A}, $E_0=mc^2$. Expanding, $B_n\approx k\,x\,mc^2=2k\times B_{\text{Bohr}}$, so the cubic law gives
+  hydrogen an ionization energy of $\tfrac23\times13.598=9.066$~eV. Every measurement of hydrogen excludes it.
+\item \emph{Reading B}, $E_0=mc^2/2k$, chosen so that the non-relativistic limit is Bohr's for every $k$. The price is
+  an electron rest energy of $766.5$~keV at $k=\tfrac13$, against the $511$~keV of the annihilation line. Grant it
+  anyway. Then only the relativistic part of the spectrum depends on $k$:
+  \begin{equation}
+  \frac{B_n}{B_{\text{Bohr}}}-1=\frac{1-k}{2}\,x+O(x^2),\qquad
+  \frac{\partial B_n}{\partial k}=-\frac{mc^2}{4}\,x^{2}+O(x^3).
+  \label{eq:readingB}
+  \end{equation}
+\end{itemize}
+Reading B is the one most favourable to the framework, and every number below uses it.
+\begin{workedexample}{how far apart $k=\tfrac12$ and $k=\tfrac13$ put three ions}
+Reading B, 1s level ($n=1$), reduced masses as in Table~\ref{tab:onee}.
+\emph{Hydrogen,} $x=\alpha^2=5.3251\times10^{-5}$: $B/B_\text{Bohr}-1=1.331319\times10^{-5}$ at $k=\tfrac12$ and
+$1.775098\times10^{-5}$ at $k=\tfrac13$, close to $x/4$ and $x/3$. The cubic law deepens hydrogen's binding by
+$4.44$~ppm.
+\emph{He$^+$,} $x=4\alpha^2$: $5.325703\times10^{-5}$ against $7.101021\times10^{-5}$, a difference of $17.8$~ppm.
+\emph{U$^{91+}$,} $x=(92\alpha)^2=0.450719$: $0.1486763$ against $0.2049811$. In energy, $B=132\,279.63$~eV at
+$k=\tfrac12$ and $138\,763.60$~eV at $k=\tfrac13$. The cubic law moves the level by $6484.0$~eV, fourteen times the
+entire measured Lamb shift ($460.2$~eV). The lever per unit $k$ from eq.~(\ref{eq:readingB}) is
+$-(mc^2/4)x^2=-25\,952$~eV at leading order; the exact derivative is $-37\,652$~eV, because at $x=0.45$ the higher orders
+matter. \emph{Try it:} for the 1s binding of Ar$^{17+}$, $x=(18\alpha)^2=0.017253$, and the leading-order lever is
+$-(510\,999/4)\times0.017253^2=-38.03$~eV per unit $k$; the exact value is $-38.47$~eV.
+\end{workedexample}
+
+\paragraph{The measurement.} For each measured quantity $P$, either a Lyman-$\alpha_1$ transition energy or a 1s Lamb
+shift, the full theory at $k=\tfrac12$ (QED, finite nuclear size and recoil; Yerokhin and
+Shabaev~\cite{YerokhinShabaev}, Table~V) is compared with experiment. Whatever residual $r$ remains is charged to a
+departure of the exponent:
+\begin{equation}
+\hat k-\tfrac12=\frac{r}{\partial P/\partial k},\qquad \sigma_k=\frac{\sigma}{|\partial P/\partial k|}.
+\label{eq:khat}
+\end{equation}
+Here $\sigma$ combines the experimental and theoretical uncertainties in quadrature, and $\partial P/\partial k$ is
+evaluated exactly in reading B. Table~\ref{tab:khat} lists 14 measurements from that compilation, Mg$^{11+}$ to
+U$^{91+}$. Their weighted mean is
+\[
+\hat k=0.499962\pm0.000102,\qquad \chi^2=9.10\ \text{for 13 degrees of freedom}.
+\]
+Within this local linearization and the stated independent-error weighting, $k=\tfrac12$ lies $0.4\sigma$ from the mean. The formal distance to $k=\tfrac13$ is about 1626 quoted standard errors. Extrapolating this local fit across $1/6$ in $k$, ignoring correlated theory errors, does not establish a 1626-sigma experimental exclusion. The finite difference of 6484 eV in the worked example is the more direct model comparison (Figure~\ref{fig:clocklaw}).
+
+\begin{table}[h]\centering\footnotesize
+\caption{The dilation exponent from each measured one-electron ion. Ly$\alpha_1$: the 2p$_{3/2}$--1s transition energy;
+Lamb: the 1s Lamb shift. Theory and experiment in eV, as compiled in~\cite{YerokhinShabaev}. $r$: measured minus
+predicted line or binding energy, in eV. $\partial P/\partial k$: eV per unit $k$.}\label{tab:khat}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+ion & quantity & theory & experiment & $r$ & $\partial P/\partial k$ & $\hat k-\tfrac12$ & $\sigma_k$\\
+\midrule
+Mg$^{11+}$ & Ly$\alpha_1$ & 1472.63626 & 1472.671(35) & $+0.0347$ & $-7.080$ & $-4.91\times10^{-3}$ & $4.94\times10^{-3}$\\
+S$^{15+}$ & Ly$\alpha_1$ & 2622.69961 & 2622.704(20) & $+0.0044$ & $-22.471$ & $-1.95\times10^{-4}$ & $8.90\times10^{-4}$\\
+Cl$^{16+}$ & Ly$\alpha_1$ & 2962.35331 & 2962.49(12) & $+0.1367$ & $-28.674$ & $-4.77\times10^{-3}$ & $4.18\times10^{-3}$\\
+Ar$^{17+}$ (2014) & Ly$\alpha_1$ & 3322.99315 & 3322.993(14) & $-0.0001$ & $-36.087$ & $+4.2\times10^{-6}$ & $3.88\times10^{-4}$\\
+Ar$^{17+}$ (1985) & Ly$\alpha_1$ & 3322.99315 & 3322.989(17) & $-0.0041$ & $-36.087$ & $+1.15\times10^{-4}$ & $4.71\times10^{-4}$\\
+Ti$^{21+}$ & Lamb & 2.3319 & 2.29(14) & $+0.0419$ & $-86.346$ & $-4.85\times10^{-4}$ & $1.62\times10^{-3}$\\
+V$^{22+}$ & Ly$\alpha_1$ & 5443.6307 & 5443.95(25) & $+0.3193$ & $-96.952$ & $-3.29\times10^{-3}$ & $2.58\times10^{-3}$\\
+Fe$^{25+}$ & Ly$\alpha_1$ & 6973.1815 & 6972.65(75) & $-0.5315$ & $-159.212$ & $+3.34\times10^{-3}$ & $4.71\times10^{-3}$\\
+Ni$^{27+}$ & Ly$\alpha_1$ & 8101.7494 & 8101.76(11) & $+0.0106$ & $-215.039$ & $-4.9\times10^{-5}$ & $5.12\times10^{-4}$\\
+Ge$^{31+}$ & Ly$\alpha_1$ & 10624.5338 & 10624.24(16) & $-0.2938$ & $-370.270$ & $+7.93\times10^{-4}$ & $4.32\times10^{-4}$\\
+Kr$^{35+}$ & Ly$\alpha_1$ & 13508.965 & 13508.95(50) & $-0.0150$ & $-599.444$ & $+2.5\times10^{-5}$ & $8.34\times10^{-4}$\\
+Xe$^{53+}$ & Lamb & 47.09 & 54.0(10.0) & $-6.91$ & $-3439.6$ & $+2.01\times10^{-3}$ & $2.91\times10^{-3}$\\
+Au$^{78+}$ & Lamb & 205.2 & 202.0(8.0) & $+3.2$ & $-18242.8$ & $-1.75\times10^{-4}$ & $4.39\times10^{-4}$\\
+U$^{91+}$ & Lamb & 463.8 & 460.2(4.6) & $+3.6$ & $-37651.8$ & $-9.56\times10^{-5}$ & $1.23\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{workedexample}{one ion's exponent, and the mean}
+\emph{U$^{91+}$.} Theory gives a 1s Lamb shift of $463.8\pm0.5$~eV and experiment $460.2\pm4.6$~eV, so the measured
+binding exceeds the predicted one by $r=463.8-460.2=+3.6$~eV. The lever is $\partial B/\partial k=-37\,651.8$~eV, so
+eq.~(\ref{eq:khat}) gives $\hat k-\tfrac12=3.6/(-37\,651.8)=-9.56\times10^{-5}$, with
+$\sigma_k=\sqrt{4.6^2+0.5^2}/37\,651.8=1.23\times10^{-4}$.
+\emph{Ge$^{31+}$.} Ly$\alpha_1$ is measured at $10\,624.24\pm0.16$~eV against $10\,624.5338$~eV in theory:
+$r=-0.2938$~eV, lever $-370.27$~eV, so $\hat k-\tfrac12=+7.93\times10^{-4}\pm4.32\times10^{-4}$.
+\emph{The mean} weights each value by $w_i=1/\sigma_{k,i}^2$:
+$\hat k-\tfrac12=\sum_iw_i(\hat k_i-\tfrac12)/\sum_iw_i$ and $\sigma=(\sum_iw_i)^{-1/2}$. U$^{91+}$ alone has
+$w=6.62\times10^{7}$ of the total $9.61\times10^{7}$, so it carries $69\%$ of the weight.
+\emph{Try it:} with only these two ions, $w_\text{Ge}=5.36\times10^{6}$ and
+$\hat k-\tfrac12=\big(6.62\times10^{7}\times(-9.56\times10^{-5})+5.36\times10^{6}\times7.93\times10^{-4}\big)/
+7.16\times10^{7}=-2.9\times10^{-5}$.
+\end{workedexample}
+
+\paragraph{Without QED.} The residuals above lean on QED theory. The heaviest ion makes the point without it. Treat
+U$^{91+}$'s entire measured Lamb shift, $460.2$~eV, as an unknown systematic. Then $\sigma_k=460.2/37\,652=0.0122$, and
+the local linearized shift at $k=\tfrac13$ is 13.7 times this chosen systematic scale. The scale is not a statistical standard deviation, so this ratio is not a significance level. The exact model shift, 6484 eV, is about 14.1 times the measured Lamb shift.
+
+\paragraph{The light atoms.} Hydrogen and He$^+$ give, from the Lamb-corrected residuals of Table~\ref{tab:onee}
+with $0.1$~ppm allowed for each reference value, $\hat k-\tfrac12=-0.0004\pm0.0038$ and $+0.0008\pm0.0009$. Their
+levers are small, $-26.6$ and $-106.5$~ppm of the binding per unit $k$. Herzberg's 1956 deuterium line alone gives
+$\hat k-\tfrac12=-0.0016\pm0.0075$, giving a formal local-fit separation of about 22 quoted standard errors under that historical error model. This is a model-dependent spectral comparison, not a direct proper-clock measurement.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{f11_clocklaw.pdf}
+\caption{The clock law measured on the atom. (a) The relativistic part of the 1s binding, $(B/B_{\text{Bohr}}-1)/\beta^2$,
+against the electron's speed $\beta=Z\alpha$, in reading B. Special relativity ($k=\tfrac12$, teal) starts at
+$\tfrac14$; the cubic law ($k=\tfrac13$, dashed) starts at $\tfrac13$ and stays above it. Points: measured 1s bindings
+with the theoretical Lamb shift added back (Ti, Xe, Au and U, filled) and the NIST reference values for H and He$^+$,
+treated the same way (open). (b) The exponent from each measurement of Table~\ref{tab:khat} (filled) and from
+Herzberg's deuterium line (open), with the weighted mean and its $\pm1\sigma$ band. The cubic law lies at
+$10^3(\hat k-\tfrac12)=-166.7$, far below the panel.}\label{fig:clocklaw}
+\end{figure}
+
+\subsection{Two kinds of slow clock}\label{sec:twoclocks}
+The framework writes kinematic and gravitational dilation with one law. As \emph{rates} they do obey one law, with
+$k=\tfrac12$ in both channels. As sources of \emph{energy} they differ, and the atom shows how. For an electron in any
+one-electron atom, eq.~(\ref{eq:premise}) makes the energy proportional to the clock rate, so binding equals the clock
+deficit: $1-E/mc^2=1-f$, with $f=\dtdts$. For a mass on a circular orbit around a Schwarzschild mass $M$, with
+$u=GM/rc^2$, the clock rate and the energy per unit rest energy are
+\begin{equation}
+f=\frac{d\tau}{dt}=\sqrt{1-3u},\qquad \frac{E}{mc^2}=\frac{1-2u}{\sqrt{1-3u}}=\frac{1+2f^2}{3f}.
+\label{eq:schw}
+\end{equation}
+In the weak field $f\approx1-\tfrac32u$ while $E/mc^2\approx1-\tfrac12u$, so the binding is only a third of the
+deficit. The orbiting clock is slow for two reasons: its motion ($\tfrac12\beta^2=\tfrac12u$) and its depth in the
+potential ($u$). Only the motion is paid for as binding; the depth slows every clock at that height, bound or not. The
+electron has no depth term, because the Coulomb potential slows no clock, so its whole deficit is motion. The premise
+$E=mc^2\dtdts$ is therefore a statement about the Coulomb force in flat spacetime, not about slow clocks in general
+(Figure~\ref{fig:twoclocks}). In the strong field the two part further. At the innermost stable circular orbit (ISCO)
+the clock runs at $71\%$ while the binding is $5.7\%$, and at $r=4GM/c^2$ a clock running at half speed carries no
+binding at all.
+\begin{workedexample}{a GPS satellite and a hydrogen atom, clock for clock}
+\emph{GPS orbit,} $r=26\,560$~km, $GM_\oplus=3.986004418\times10^{14}$~m$^3$/s$^2$:
+$u=GM/rc^2=3.986004\times10^{14}/(2.6560\times10^{7}\times8.987552\times10^{16})=1.669815\times10^{-10}$. Relative to a
+distant static clock, eq.~(\ref{eq:schw}) gives a deficit $1-\sqrt{1-3u}=2.5047\times10^{-10}$ ($21.6~\mu$s per day)
+and a binding $1-(1-2u)/\sqrt{1-3u}=8.3491\times10^{-11}$. Their ratio is $0.3333$.
+\emph{Hydrogen 1s:} the deficit and the binding are both $2.662603\times10^{-5}$ of $mc^2$. Their ratio is exactly~1.
+\emph{The proton's own gravity} at the Bohr radius slows the electron's clock by $Gm_p/(a_0c^2)=2.35\times10^{-44}$,
+$10^{39}$ times less than the electron's motion does.
+\emph{A static clock in gravity with the atom's rate:} $\sqrt{1-r_s/r}=f$ gives $r=r_s/(1-f^2)$. For hydrogen's 1s
+rate, $1-f^2=\alpha^2$ and $r=r_s/\alpha^2=18\,779\,r_s$; for U$^{91+}$'s, $r=2.2187\,r_s$, inside the ISCO at
+$3\,r_s$.
+\emph{Try it:} at the ISCO, $u=\tfrac16$: $f=\sqrt{1/2}=0.70711$ and $E/mc^2=(2/3)/\sqrt{1/2}=0.94281$, so the clock
+loses $29.3\%$ while the binding is $5.72\%$.
+\end{workedexample}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{f12_twoclocks.pdf}
+\caption{Two kinds of slow clock. (a) Energy against clock rate. An electron in a one-electron atom lies on $E=mc^2f$
+(teal; the 1s levels of H, Au, U$^{91+}$ and Og$^{117+}$ are marked). A mass on a circular Schwarzschild orbit follows
+eq.~(\ref{eq:schw}) (amber). Its energy falls to the ISCO and rises beyond it (dashed, unstable), returning to
+$E=mc^2$ at $r=4GM/c^2$ with its clock at half speed. (b) Binding against clock deficit. The atom lies on the diagonal;
+the orbit lies a factor of three below it in the weak field (GPS orbit) and further below near the
+ISCO.}\label{fig:twoclocks}
+\end{figure}
+
+\subsection{\texorpdfstring{Where $\alpha$ lives in time}{Where alpha lives in time}}\label{sec:alphatime}
+The first edition gave the fine-structure constant its own time dimension, $t_3$. In the atom $\alpha$ is not a clock
+but a ratio of clocks. The Compton time $t_C=\hbar/mc^2$ is the electron's rest clock. The light-crossing time of the
+Bohr radius, $a_0/c$, and the atomic unit of time, $t_{\text{au}}=\hbar/E_h$, are the atom's:
+\begin{equation}
+\frac{t_C}{a_0/c}=\alpha,\qquad \frac{t_C}{t_{\text{au}}}=\alpha^{2},\qquad
+\dtdts_{1s}^{\,\text{H}}=\cos\theta\ \ \text{with}\ \ \sin\theta=\alpha .
+\label{eq:alphaclocks}
+\end{equation}
+The last form parametrizes $b_{1s}=\sqrt{1-\alpha^2}$ by an angle $\theta=\arcsin\alpha$. The same algebra appears in a classical Minkowski clock triangle, but equality of these numbers does not construct a bound-electron trajectory. It is an effective phase-coordinate representation. Whether this is the role the first edition meant for $t_3$ remains \open. The line sensitivity to $\alpha$ is worked in the Discussion.
+\begin{workedexample}{$\alpha$ from three clocks}
+$t_C=\hbar/mc^2=6.582119569\times10^{-16}/510\,998.95069=1.288089\times10^{-21}$~s.
+$a_0/c=5.29177210544\times10^{-11}/299\,792\,458=1.765145\times10^{-19}$~s.
+$t_{\text{au}}=\hbar/E_h=6.582119569\times10^{-16}/27.211386246=2.418884\times10^{-17}$~s.
+The ratios are $1.288089\times10^{-21}/1.765145\times10^{-19}=7.29735\times10^{-3}=\alpha$ (so $1/\alpha=137.036$) and
+$1.288089\times10^{-21}/2.418884\times10^{-17}=5.32514\times10^{-5}=\alpha^2$.
+The tilt is $\theta=\arcsin(0.0072973526)=0.0072974$~rad $=0.41811^\circ$, and $\cos\theta=0.999973374$ is hydrogen's
+1s rate. \emph{Try it:} for a hydrogen-like ion the tilt is $\arcsin(Z\alpha)$: $42.17^\circ$ for U$^{91+}$, and
+$90^\circ$, a stopped clock, at $Z\alpha=1$.
+\end{workedexample}
+
+\subsection{A static temporal volume}\label{sec:nc}
+If the model assumes $V_T\propto t^{n_c}$ and a separately conserved density $\rho_T\propto V_T^{-1}$, continuity gives
+\begin{equation}
+ n_c=3Ht(1+w),\qquad w=-1+\frac{n_c}{3Ht}.
+\end{equation}
+The formerly used $n_c=2(1+w)$ holds only in a matter-dominated background with $Ht=2/3$; it cannot be applied unchanged to present dark-energy fits. A static volume gives a constant density under these assumptions. It neither predicts that density's magnitude nor proves a physical cosmological constant.
+
+Normalization of a growing cell is maintained by $A(t)=V_T(t)^{-1/2}$; a varying normalization factor does not violate unit probability. Atomic clocks constrain a coupling to cosmic time only if that coupling is specified. For example, with $S=d\ln\alpha/d\ln t$, the assumed law gives $\dot\alpha/\alpha=S/t$.
+\begin{workedexample}{a conditional bound on a cosmic-time coupling}
+Using the quoted clock result $(1.0\pm1.1)\times10^{-18}\,\mathrm{yr}^{-1}$~\cite{Lange}, a conservative two-standard-deviation magnitude is $3.2\times10^{-18}\,\mathrm{yr}^{-1}$. At $t_0=13.8\times10^9$ yr, multiplication gives $|S|<4.4\times10^{-8}$. This bounds the specified coupling; it does not exclude all growing temporal volumes. At illustrative $Ht=1$, $n_c=3$ instead gives $w=0$, and $n_c=0$ gives $w=-1$.
+\end{workedexample}
+
+\paragraph{Can the count change?} A count can change. The smallest change, one time dimension starting to carry the
+cosmic age at some epoch, makes the dark-energy density constant before that epoch and proportional to $1/t$ after it,
+so $w$ jumps from $-1$ to $-1+1/(3Ht)\approx-0.64$. The companion note tests it against DESI DR2 with thresholds fixed
+before fitting, and it fails them. With the CMB it improves $\chi^2$ by only $0.5$, against $7.9$ for DESI's
+two-parameter fit, and a switch-on more than $4.5$~Gyr ago is excluded at $3\sigma$. The supernova samples favour a very
+late switch-on, between $z=0.04$ and $0.15$, and DES's recalibrated sample halves that preference. No count of time dimensions can
+give $w<-1$, which DESI's fits reach near $z\approx0.5$; a confirmed crossing would exclude the whole family.
+
+\paragraph{The partition.} The atomic calculation supports a useful temporal representation of specified dynamics. It does not independently establish a cosmological temporal volume or a new time-dilation exponent. The spectrum-based exponent fit is conditional on the remaining atomic model; a storage-ring clock comparison probes a different observable. A cube of a transition period in E1 decay is compatible with the ordinary Lorentz clock factor. Cubic terms also occur in Kepler's relation $GM/c^3=(a/c)^3(2\pi/P)^2$ and in the arrival-time expansion of radiation from a curved trajectory. The companion revision derives the assumptions that select each power rather than treating all occurrences as one mechanism.
+
+%=====================================================================
+\section{The first edition's fitted times on the clock ladder}\label{sec:ladder}
+For hydrogen the derived clocks form a ladder whose rungs are set by successive powers of $Z\alpha$
+(Figure~\ref{fig:ladder}):
+\begin{itemize}
+\item the Compton clock, $\hbar/mc^2=1.288\times10^{-21}$~s ($\alpha^0$);
+\item the binding beat, $\hbar/B=4.84\times10^{-17}$~s, and the orbital period, $1.52\times10^{-16}$~s (both
+  $\alpha^{-2}$; the orbit is a full period, the others are $\hbar/E$ times);
+\item the fine-structure time, $1.45\times10^{-11}$~s ($\alpha^{-4}$);
+\item the 2S--2P Lamb-shift time, $1.5\times10^{-10}$~s.
+\end{itemize}
+The first edition's Initial $t_1=1.29\times10^{-21}$~s is the Compton clock. Its final $t_1$ and $t_2$ sit at round
+ratios to it, $t_1/t_C=1/7.00$ and $t_2/t_C=10.01$. This may be the fit rediscovering the proper clock through a
+rescaling, or a coincidence at three-digit precision \open. The final $t_3=5.35\times10^{-13}$~s matches no rung; it
+falls between the binding beat and the fine-structure time.
+\begin{workedexample}{climbing hydrogen's clock ladder}
+With $\hbar=6.582119569\times10^{-16}$~eV\,s:
+\emph{Compton:} $\hbar/mc^2=1.288089\times10^{-21}$~s.
+\emph{Binding beat:} $\hbar/B=6.582119569\times10^{-16}/13.598468=4.8403\times10^{-17}$~s. At leading order
+$B=\alpha^2mc^2/2$, so $\hbar/B=2t_C/\alpha^2=4.838\times10^{-17}$~s, two powers of $\alpha^{-1}$ above the Compton clock.
+\emph{Orbital period:} $2\pi t_\text{au}=2\pi\times2.418884\times10^{-17}=1.5198\times10^{-16}$~s.
+\emph{Fine structure:} $\hbar/\Delta E=6.582119569\times10^{-16}/4.525951\times10^{-5}=1.4543\times10^{-11}$~s. At
+leading order $\Delta E=\alpha^4mc^2/32$, so $\hbar/\Delta E=32\,t_C/\alpha^4=1.4536\times10^{-11}$~s.
+\emph{Lamb:} $1/(2\pi\times1057.8~\text{MHz})=1.5046\times10^{-10}$~s.
+\emph{The first edition's final times:} $t_1/t_C=1.84\times10^{-22}/1.288089\times10^{-21}=0.14285=1/7.000$ and
+$t_2/t_C=1.29\times10^{-20}/1.288089\times10^{-21}=10.015$.
+\emph{Try it:} for He$^+$ the Compton rung stays where it is, the binding beat falls by $Z^2=4$ to
+$\hbar/54.41821~\text{eV}=1.21\times10^{-17}$~s, and the fine-structure time falls by $Z^4=16$.
+\end{workedexample}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{f10_ladder.pdf}
+\caption{Hydrogen's derived clock ladder (teal) and the first edition's fitted times (magenta,
+dashed).}\label{fig:ladder}
+\end{figure}
+
+%=====================================================================
+\section{Spin in the cubic-time framework (retained, with corrections)}\label{sec:spin}
+The first edition's spin sector (\fe{7}--(23)) proposes additional dynamics, and it is
+retained here in summary. The spin state evolves as $\chi(t_1,t_2,t_3)=\chi_0\exp[i\omega_s(t_1+t_2+t_3)]$, where
+$\omega_s$ is the spin frequency of \fe{7}. The spinor of \fe{19} carries the orientation $\theta$ and phase $\phi$, and
+the Lagrangian
+\begin{equation}
+L=\tfrac12 m(t_1,t_2,t_3)\,\dot x^2+\tfrac12 I(\theta)\,\dot\theta^2+\lambda\cos\phi\;\dot\theta
+\tag{1st ed.\ 20}
+\end{equation}
+couples mass-energy to spin. Three corrections apply.
+\begin{enumerate}[label=\textbf{S\arabic*.},leftmargin=2.4em]
+\item \textbf{\fe{9} and (23).} $\omega_p=\tfrac{\omega_s}{2}(t_1-t_2)$ is dimensionally a phase, not a frequency.
+  The accumulated angle is $\Delta\phi_p=\tfrac{\omega_s}{2}(t_1-t_2)$, and the precession frequency is
+  $\omega_p=\tfrac{\omega_s}{2}\,\tfrac{d}{dt}(t_1-t_2)$. Field-free precession then requires the two time
+  coordinates to advance at different rates. A clock-rate difference already produces a precession in standard
+  physics, Thomas precession, so any prediction must be distinguished from it. It also needs a preferred axis,
+  which $\omega_s$ alone does not supply \open.
+\item \textbf{\fe{11}--(13).} $\hat S_{t_i}=\hbar\omega_s\,\partial/\partial t_i$ has units of energy per time. An
+  angular-momentum operator needs $\hat S_{t_i}=-i\hbar\,\partial/\partial(\omega_s t_i)$, whose eigenvalue on
+  $e^{i\omega_s t_i}$ is $\hbar$.
+\item \textbf{\fe{22}.} $L$ contains no $\dot\phi$, so the Euler--Lagrange equation for $\phi$ reduces to the
+  constraint $\partial L/\partial\phi=-\lambda\sin\phi\,\dot\theta=0$. As written, this freezes $\phi$ at $0$ or
+  $\pi$, or stops $\theta$. A kinetic term $\tfrac12 J\dot\phi^2$ is needed for the phase to have dynamics \open.
+\end{enumerate}
+\begin{workedexample}{A semiclassical Thomas-precession scale, and the dimensions of S2}
+This circular-orbit analogy is not a trajectory of a stationary quantum 1s state. \emph{Thomas precession (S1).} A spin carried around a circle at speed $\beta c$ precesses at $\omega_T=(\gamma-1)\,\omega$
+kinematically under the applied acceleration. At the Bohr-model speed $\beta=\alpha$, so $\gamma-1=1/\sqrt{1-\alpha^2}-1=2.662674\times10^{-5}$. The
+orbital angular frequency is $\omega=\alpha c/a_0=0.0072973526\times299\,792\,458/5.29177\times10^{-11}
+=4.1341\times10^{16}$~rad/s, so $\omega_T=1.1008\times10^{12}$~rad/s, or $2\pi(\gamma-1)=1.6730\times10^{-4}$~rad per
+orbit. Any field-free precession predicted by the corrected eq.~(9) has to be told apart from this.
+\emph{Dimensions (S2).} On $e^{i\omega_st_i}$, the corrected operator $-i\hbar\,\partial/\partial(\omega_st_i)$ returns
+$-i\hbar\cdot i=\hbar$, an angular momentum; the first edition's $\hbar\omega_s\,\partial/\partial t_i$ returns
+$i\hbar\omega_s^2$, in J/s.
+\emph{Try it:} for the 1s electron of U$^{91+}$, $\beta=0.6714$ and $\gamma-1=0.3493$, so the spin turns $2.19$~rad per
+orbit.
+\end{workedexample}
+The ``human body'' application of the temporal-volume conversion, \fe{24}
+($V_{\text{temporal}}=V_{\text{spatial}}/t_1t_2$, with units of m$^3$/s$^2$), lies outside the scope of this atomic
+paper and is not carried forward.
+
+%=====================================================================
+\section{Discussion}
+\paragraph{What is new and what is not.} The Dirac virial theorem, the Dirac--Coulomb spectrum, mean-field atoms and
+the Gamow factor are standard physics; every number here could be computed without the temporal reading. The
+premise itself has a long pedigree:
+\begin{itemize}
+\item its classical form, that a bound system's energy is the time average of $\sum mc^2\sqrt{1-v^2/c^2}$, is
+  Landau and Lifshitz's relativistic virial theorem~\cite{LLfields,Shafranov,Gaite};
+\item its Dirac form is Fock's~\cite{Fock30} and Rose and Welton's~\cite{RoseWelton}, and its Hellmann--Feynman
+  derivation is Adkins's~\cite{Adkins};
+\item the many-electron form is Bahcall's~\cite{Bahcall61}; Matsuoka and Koga added the finite
+  nucleus~\cite{MatsuokaKoga}, and Froese Fischer and Godefroid the orbital relations~\cite{FFG22}.
+\end{itemize}
+What this paper adds is the reading of those theorems as clock rates, carried through all 118 elements with the
+identity closed numerically, and the split of each orbital's non-Coulomb term into shelter and exchange. That is a
+contribution of organization and interpretation, not a new law. The framework's labelling earns its place in four
+ways.
+\begin{itemize}
+\item It states exactly where the premise holds and where it fails.
+\item It turns screening into a ledger of clock, shelter and exchange terms.
+\item It exposes a literal cube of time in the radiative decay law.
+\item It connects the atom's clock ($\beta=Z\alpha/n$) to the alpha-decay clock ($\eta=Z_1Z_2\alpha/\beta$) through a
+  single ratio.
+\end{itemize}
+
+\paragraph{What lies beyond the construction.} Each of the following remains visible as a residual:
+\begin{itemize}
+\item the Lamb shift, from QED and the finite nuclear size;
+\item the Breit interaction;
+\item correlation beyond the local-density model, the largest valence errors;
+\item core polarization, in the alkali lifetimes.
+\end{itemize}
+The spin sector remains an incomplete dynamical ansatz. A predictive version needs the phase inertia $J$, coupling $\lambda$, axis, evolution laws for $t_i$, and a measurable preparation/readout. Dimensional correction alone does not supply those quantities or a new prediction.
+
+\paragraph{\texorpdfstring{The constant $\alpha$ and $t_3$.}{The constant alpha and t3.}} The first edition proposed
+that $t_3$ sets the fine-structure coupling. The sensitivity of a line to $\alpha$ is $K=d\ln\omega/d\ln\alpha$. In
+the non-relativistic atom every line has $K=2$, which cannot be distinguished from a redshift or a change of units, so
+only the relativistic, proper-time part $K-2$ is observable. For hydrogen's Lyman-$\alpha$ that part is
+$3.3\times10^{-5}$; for U$^{91+}$ it is $0.43$. Atomic clocks measure
+$\dot\alpha/\alpha=(1.0\pm1.1)\times10^{-18}$~yr$^{-1}$~\cite{Lange}. Suppose one of the time dimensions tracked cosmic
+age and $\alpha$ depended on it, with $S=d\ln\alpha/d\ln t_i$. Then $\alpha$ would drift at $S/t_0$, with
+$t_0=13.8$~Gyr, and the clock bound requires $|S|<4.4\times10^{-8}$ at $2\sigma$. The same experiment bounds $\alpha$'s
+response to gravitational potential, $(c^2/\alpha)\,d\alpha/d\Phi=(14\pm11)\times10^{-9}$~\cite{Lange}. The $S$ bound
+is worked in Section~\ref{sec:nc}.
+\begin{workedexample}{the sensitivity of a line to $\alpha$}
+Hydrogen's Lyman-$\alpha$ (1s--2p$_{3/2}$, infinitely heavy nucleus) is $\hbar\omega=mc^2[\dtdts_{2p_{3/2}}-\dtdts_{1s}]$.
+Expanding $\sqrt{1-\alpha^2/4}$ and $\sqrt{1-\alpha^2}$,
+$\hbar\omega=mc^2\big[\tfrac38\alpha^2+\tfrac{15}{128}\alpha^4\big]$: the $\alpha^2$ term is Bohr's, and the $\alpha^4$
+term is the relativistic part of the two clocks. Then
+$K=d\ln\omega/d\ln\alpha=2+2\alpha^2\,(15/128)/(3/8)=2+\tfrac58\alpha^2$, so
+$K-2=\tfrac58\times5.3251\times10^{-5}=3.33\times10^{-5}$. Differentiating the exact rates numerically gives
+$3.3283\times10^{-5}$. For U$^{91+}$'s Ly$\alpha_1$, where relativity is not small, the same derivative gives
+$K=2.4324$, so $K-2=0.432$. \emph{Why only $K-2$ is observable:} a change of $\alpha$ that rescaled every line by the
+same $\alpha^2$ could be absorbed into the unit of energy; only the part of $K$ that differs from line to line, the
+proper-time part, can be seen. \emph{Try it:} He$^+$'s Lyman-$\alpha$ has $x=4\alpha^2$, so
+$K-2\approx\tfrac58\times4\alpha^2=1.33\times10^{-4}$.
+\end{workedexample}
+
+%=====================================================================
+\section{Conclusion}
+The temporal formulation provides a consistent way to compute one-electron energies, atomic mean-field quantities, magnetic response, and decay networks. Exact identities require their stated assumptions: a fixed external potential for the mass derivative, Coulomb homogeneity for $E=mc^2\langle\beta\rangle$, and a complete sum of allowed channels for lifetimes. The four finite-mass hydrogen lifetime predictions agree with selected independent reference calculations within $0.012\%$, while the heavy-alkali errors show where mean-field dipoles need improvement. The bound-$g$ identity adds a second observable tied to the same mass response.
+
+The atomic exponent fit is conditional on the spectral model and imported corrections; it is not an independent direct clock-rate experiment. Known relativistic clock physics supplies the GNSS baseline. These results make the framework calculationally useful without establishing a new fundamental law or physical extra time dimensions. A new law would require an additional mechanism and successful independent predictions beyond the established equations used here.
+
+
+\section{Proper seconds and coordinate seconds: the clock map}
+Both clocks use the SI second, but they are different quantities. Along the specified source worldline define
+\[
+ q=\frac{dt}{d\tau_p},\qquad N=\frac{d\tau_p}{dt}=q^{-1}>0.
+\]
+The labels ``proper seconds'' and ``coordinate seconds'' identify the clock; they are not new independent base dimensions. The equality $q=\gamma$ applies to inertial Minkowski coordinates. A general coordinate lapse need not be a Lorentz factor or exceed one. Spatial light-time $s_i=x_i/c$ retains its spatial metric signature. A bound-state mass response $b=\langle\beta\rangle$ is distinct from this worldline lapse.
+For a scalar $f(\tau_p(t))$, direct differentiation gives
+\begin{align}
+ f_t&=Nf_{\tau_p},\\
+ f_{tt}&=N^2f_{\tau_p\tau_p}+N_t f_{\tau_p},\\
+ f_{ttt}&=N^3f_{\tau_p\tau_p\tau_p}+3NN_t f_{\tau_p\tau_p}+N_{tt}f_{\tau_p}.
+\end{align}
+The standalone \emph{Proper and Coordinate Seconds Audit} in this bundle gives the intermediate steps, examples and numerical checks. These rules implement the framework's $dt/d\tau_p$ emphasis without changing a physical model merely by relabelling its clock.
+\paragraph{Formal temporal axes.} The three parameters $t_1,t_2,t_3$ may be assigned seconds, but that unit assignment alone supplies neither three physical proper-time directions nor a metric. An application must specify their map to a worldline $\tau_p$ or an observer coordinate $t$.
+
+\appendix
+\section{Numerical methods and checks}\label{app:num}
+\begin{itemize}
+\item \textbf{Integration.} The radial Dirac equations for $P=rg$ and $Q=rf$ are solved on a logarithmic grid of
+  3200 points from $10^{-7}$ to 60~bohr, by fourth-order Runge--Kutta shooting. Midpoint potentials use four-point
+  Lagrange interpolation of $rV$. Energies come from node-count bisection with the matching correction $\delta
+  E=cP(r_m)[Q_{\text{out}}-Q_{\text{in}}]/\!\int(P^2+Q^2)$, converged to $10^{-11}$.
+\item \textbf{Solver validation.} Against the exact Dirac--Coulomb levels, the error is below $1.3\times10^{-10}$ for
+  $Z\le26$ and below $5\times10^{-8}$ at $Z=92$. The finite-nucleus 1s shift in U is $193.8$~eV.
+\item \textbf{Self-consistency.} The potential is linearly mixed until its maximum relative change falls below
+  $10^{-9}$. All 118 atoms and all transition states converged.
+\item \textbf{Identity checks.} The whole-atom ledger closes to $1.1\times10^{-7}$ in the exchange-only atoms. The
+  per-orbital identity~(\ref{eq:shelter}) closes to $0.05$~eV absolute in orbitals bound by up to $220$~keV; the
+  residual comes from the numerical derivative of $rV$.
+\item \textbf{Nuclear model.} A uniform sphere with $R=\sqrt{5/3}\,r_{\text{rms}}$. Here $r_{\text{rms}}=0.8414$~fm for
+  $A=1$, $1.0+0.3A^{1/3}$~fm for $A<10$, and $0.836A^{1/3}+0.570$~fm otherwise. $A$ is the mass number of the
+  standard atomic weight, or of the longest-lived isotope.
+\item \textbf{Alkali lifetimes.} The ground and excited configurations are each solved self-consistently
+  (spin-polarized), and the radial dipole is taken between them.
+\item \textbf{Alpha decay.} $Q$ values are taken from AME2020 atomic masses~\cite{AME2020}, cross-checked against a
+  second tabulation. Half-lives are alpha partial half-lives where the branching is below $99.9\%$.
+\end{itemize}
+
+\section{Data sources}
+\begin{itemize}
+\item \textbf{First ionization energies:} NIST Atomic Spectra Database~\cite{NISTASD} for $Z\le108$, and the
+  element pages of Wikipedia for the theoretical estimates at $Z=109$--$118$.
+\item \textbf{K-shell binding and K$\alpha$ lines:} X-ray Data Booklet, Tables~1-1 and~1-2~\cite{XDB}.
+\item \textbf{Transition probabilities:} NIST Handbook of Basic Atomic Spectroscopic Data~\cite{NISThandbook}.
+  Hydrogen 2p: NIST ASD.
+\item \textbf{Half-lives:} NUBASE2020~\cite{NUBASE} as quoted on the Wikipedia isotope pages, which also give the
+  newer values used for Sm-146 (2024) and Gd-148.
+\item \textbf{1S Lamb shifts:} Weitz et al.~\cite{Weitz}.
+\item \textbf{U$^{91+}$:} Gumberidze et al.~\cite{Gumberidze}.
+\item \textbf{Deuterium Lyman-$\alpha$:} Herzberg~\cite{Herzberg}, with the component analysis
+  of~\cite{PFinsight}.
+\item \textbf{One-electron ions, theory and experiment (Section~\ref{sec:clocklaw}):} Yerokhin and
+  Shabaev~\cite{YerokhinShabaev}, Table~V.
+\item \textbf{Alpha-decay $Q$ values:} AME2020~\cite{AME2020}.
+\item \textbf{Constants:} CODATA 2022~\cite{CODATA2022} (Appendix~\ref{app:constants}).
+\end{itemize}
+
+\section{Constants used}\label{app:constants}
+Every worked example uses the CODATA 2022 values below~\cite{CODATA2022}; derived quantities are given with the
+formula that produces them. Substituting these into the boxed examples reproduces their digits; the few steps that
+need a numerical solution (helium, the finite nucleus) name the script that supplies them.
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}}
+\toprule
+quantity & symbol & value\\
+\midrule\endhead
+\bottomrule\endfoot
+fine-structure constant & $\alpha$ & $7.2973525643\times10^{-3}$ ($1/\alpha=137.035999177$)\\
+electron rest energy & $mc^2$ & $510\,998.95069$~eV\\
+Rydberg energy & $R_\infty hc$ & $13.605693122990$~eV\\
+Rydberg constant & $R_\infty$ & $10\,973\,731.568157$~m$^{-1}$\\
+Hartree energy & $E_h$ & $27.211386245981$~eV\\
+reduced Planck constant & $\hbar$ & $6.582119569\times10^{-16}$~eV\,s $=1.054571817\times10^{-34}$~J\,s\\
+Planck constant & $h$, $hc$ & $4.135667696\times10^{-15}$~eV\,s; $1239.841984$~eV\,nm\\
+speed of light & $c$ & $299\,792\,458$~m/s (exact)\\
+Bohr radius & $a_0$ & $5.29177210544\times10^{-11}$~m\\
+Compton time & $t_C=\hbar/mc^2$ & $1.288089\times10^{-21}$~s\\
+atomic unit of time & $t_\text{au}=\hbar/E_h$ & $2.418884\times10^{-17}$~s\\
+mass ratios & $m_p/m_e$; $m_d/m_e$; $m_\alpha/m_e$ & $1836.152673426$; $3670.482967655$; $7294.29954171$\\
+reduced-mass factors & $\mu/m=(1+m_e/M)^{-1}$ & H $0.9994556794$; D $0.9997276305$; He$^+$ $0.9998629254$\\
+atomic mass unit & $\text{u}\,c^2$ & $931.49410372$~MeV\\
+Coulomb constant & $e^2/4\pi\varepsilon_0=\alpha\hbar c$ & $1.439965$~MeV\,fm\\
+Newtonian constant & $G$ & $6.67430\times10^{-11}$~m$^3$\,kg$^{-1}$\,s$^{-2}$\\
+proton mass & $m_p$ & $1.67262192595\times10^{-27}$~kg\\
+Earth's gravitational parameter & $GM_\oplus$ & $3.986004418\times10^{14}$~m$^3$/s$^2$ (IERS)\\
+\end{longtable}}
+
+\section{Reproducing the numbers}\label{app:scripts}
+The worked examples, Table~\ref{tab:khat}, Figures~\ref{fig:clocklaw} and~\ref{fig:twoclocks} and the erratum of
+Appendix~\ref{app:alpha} come from the Python scripts distributed with this revision (Python~3 with NumPy and SciPy),
+using the data files beside them. The 118-element calculations and Figures~1--10 are those of the second edition. Each
+script prints its numbers in the order of the examples it serves; run it with \texttt{python3} from the
+\texttt{scripts/} directory.
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}}
+\toprule
+script & what it computes, and where it is used\\
+\midrule\endhead
+\bottomrule\endfoot
+\texttt{chrono\_constants.py} & the constants of Appendix~\ref{app:constants}\\
+\texttt{we\_onee.py} & the premise, the clock rates and the binding energies (Section~\ref{sec:method});
+Table~\ref{tab:onee} row by row; the clock law and Table~\ref{tab:khat} (Section~\ref{sec:clocklaw})\\
+\texttt{we\_dirac\_numeric.py} & a radial Dirac solver: $\langle\beta\rangle$ against $E/mc^2$, the Hellmann--Feynman
+check, and the finite nucleus of U$^{91+}$ (Worked example~\ref{we:nucvol})\\
+\texttt{we\_helium.py} & numerical Hartree--Fock helium and the screened hand model (the clock--shelter ledger)\\
+\texttt{we\_decay.py} & the cube law for H, He$^+$ and the alkalis; the Gamow factor for U-238 and Po-212; all 35 alpha
+emitters recomputed from AME2020 (Appendix~\ref{app:alpha})\\
+\texttt{we\_xray.py} & molybdenum's K$\alpha$ lines; the RMS errors over all 80 K$\alpha_1$ lines, and the doublet for
+$Z\ge40$\\
+\texttt{we\_framework.py} & the audit numbers (Section~\ref{sec:audit}); the two kinds of slow clock, $\alpha$ as a
+ratio of clocks and the $S$ bound (Sections~\ref{sec:twoclocks}--\ref{sec:nc}); $K-2$; Thomas precession; the clock
+ladder\\
+\texttt{make\_figures.py} & the pgfplots sources of Figures~\ref{fig:clocklaw} and~\ref{fig:twoclocks}\\
+\midrule
+data file & source\\
+\midrule
+\texttt{mass\_1.mas20.txt} & AME2020 atomic masses~\cite{AME2020}, read by \texttt{we\_decay.py}\\
+\texttt{xdb\_sec1\_2.txt} & X-ray Data Booklet, Table 1-2~\cite{XDB}, read by \texttt{we\_xray.py}\\
+\texttt{codata\_allascii.txt} & CODATA 2022 from NIST~\cite{CODATA2022}, the reference for the values in
+\texttt{chrono\_constants.py}\\
+\end{longtable}}
+\noindent\begin{minipage}{\linewidth}
+To rebuild the two new figures:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+in \texttt{scripts/}: & \texttt{python3 make\_figures.py}\\
+in \texttt{src/}: & \texttt{tectonic -X compile f11\_clocklaw.tex}\\
+ & \texttt{tectonic -X compile f12\_twoclocks.tex}
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\section{The periodic table in effective phase-clock coordinates}\label{app:table}
+{\footnotesize
+\noindent\textbf{Columns.}
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=2pt]
+\item Configuration: NIST ground state; * marks a prediction.
+\item IE: first ionization energy in eV, computed and reference. Marks: $^\dagger$ theoretical estimate;
+  $^\ddagger$ NIST value from QED theory anchored to spectroscopy.
+\item K: K-shell binding, computed and X-ray Data Booklet, in eV (k = keV); errors for $Z\ge10$. For H and He the
+  K-shell binding is the first ionization energy.
+\item Clock: effective clock deficit per coordinate day by the 1s electron and by the electron that ionizes. For hydrogen the model's
+  value, $2.15$~s, carries the local-density self-interaction error; the exact value is $2.30$~s.
+\end{itemize}
+\setlength{\tabcolsep}{3.0pt}
+\begin{longtable}{rllrrrrrrrr}
+\toprule
+$Z$ & El. & configuration & IE calc & IE ref & err\,\% & K calc & K meas & err\,\% & 1s clock & valence\\
+\midrule\endhead
+\bottomrule\endfoot
+1 & H & 1s$^{1}$ & 13.351 & 13.5984$^{\ddagger}$ & $-$1.8 & 13.4 & 13.6 & -- & 2.15\,s & 2.15\,s \\
+2 & He & 1s$^{2}$ & 24.632 & 24.5874 & $+$0.2 & 24.6 & 24.6 & -- & 6.36\,s & 6.36\,s \\
+3 & Li & [He]\,2s$^{1}$ & 5.584 & 5.3917 & $+$3.6 & 66.9 & 54.7 & -- & 16.11\,s & 1.14\,s \\
+4 & Be & [He]\,2s$^{2}$ & 9.101 & 9.3227 & $-$2.4 & 126.5 & 111.5 & -- & 30.31\,s & 2.61\,s \\
+5 & B & [He]\,2s$^{2}$\,2p$^{1}$ & 8.458 & 8.2980 & $+$1.9 & 204.4 & 188.0 & -- & 49.07\,s & 3.52\,s \\
+6 & C & [He]\,2s$^{2}$\,2p$^{2}$ & 11.599 & 11.2603 & $+$3.0 & 300.6 & 284.2 & -- & 72.34\,s & 5.90\,s \\
+7 & N & [He]\,2s$^{2}$\,2p$^{3}$ & 14.804 & 14.5341 & $+$1.9 & 415.2 & 409.9 & -- & 100.13\,s & 8.81\,s \\
+8 & O & [He]\,2s$^{2}$\,2p$^{4}$ & 13.878 & 13.6181 & $+$1.9 & 550.0 & 543.1 & -- & 2.2\,min & 11.85\,s \\
+9 & F & [He]\,2s$^{2}$\,2p$^{5}$ & 17.972 & 17.4228 & $+$3.2 & 703.1 & 696.7 & -- & 2.8\,min & 15.54\,s \\
+10 & Ne & [He]\,2s$^{2}$\,2p$^{6}$ & 22.036 & 21.5645 & $+$2.2 & 874.7 & 870.2 & $+$0.51 & 3.5\,min & 19.81\,s \\
+11 & Na & [Ne]\,3s$^{1}$ & 5.439 & 5.1391 & $+$5.8 & 1.084\,k & 1.071\,k & $+$1.19 & 4.3\,min & 1.72\,s \\
+12 & Mg & [Ne]\,3s$^{2}$ & 7.776 & 7.6462 & $+$1.7 & 1.316\,k & 1.303\,k & $+$0.98 & 5.1\,min & 3.15\,s \\
+13 & Al & [Ne]\,3s$^{2}$\,3p$^{1}$ & 5.934 & 5.9858 & $-$0.9 & 1.573\,k & 1.560\,k & $+$0.86 & 6.0\,min & 3.05\,s \\
+14 & Si & [Ne]\,3s$^{2}$\,3p$^{2}$ & 8.180 & 8.1517 & $+$0.4 & 1.854\,k & 1.839\,k & $+$0.79 & 7.0\,min & 4.84\,s \\
+15 & P & [Ne]\,3s$^{2}$\,3p$^{3}$ & 10.430 & 10.4867 & $-$0.5 & 2.157\,k & 2.146\,k & $+$0.55 & 8.1\,min & 6.88\,s \\
+16 & S & [Ne]\,3s$^{2}$\,3p$^{4}$ & 10.559 & 10.3600 & $+$1.9 & 2.485\,k & 2.472\,k & $+$0.54 & 9.3\,min & 8.98\,s \\
+17 & Cl & [Ne]\,3s$^{2}$\,3p$^{5}$ & 13.222 & 12.9676 & $+$2.0 & 2.837\,k & 2.822\,k & $+$0.50 & 10.5\,min & 11.39\,s \\
+18 & Ar & [Ne]\,3s$^{2}$\,3p$^{6}$ & 15.873 & 15.7596 & $+$0.7 & 3.212\,k & 3.206\,k & $+$0.18 & 11.8\,min & 14.08\,s \\
+19 & K & [Ar]\,4s$^{1}$ & 4.586 & 4.3407 & $+$5.7 & 3.620\,k & 3.608\,k & $+$0.32 & 13.2\,min & 1.86\,s \\
+20 & Ca & [Ar]\,4s$^{2}$ & 6.263 & 6.1132 & $+$2.4 & 4.054\,k & 4.038\,k & $+$0.37 & 14.6\,min & 3.05\,s \\
+21 & Sc & [Ar]\,3d$^{1}$\,4s$^{2}$ & 6.684 & 6.5615 & $+$1.9 & 4.506\,k & 4.492\,k & $+$0.32 & 16.2\,min & 3.57\,s \\
+22 & Ti & [Ar]\,3d$^{2}$\,4s$^{2}$ & 6.979 & 6.8281 & $+$2.2 & 4.983\,k & 4.966\,k & $+$0.35 & 17.8\,min & 3.97\,s \\
+23 & V & [Ar]\,3d$^{3}$\,4s$^{2}$ & 7.221 & 6.7462 & $+$7.0 & 5.484\,k & 5.465\,k & $+$0.36 & 19.5\,min & 4.31\,s \\
+24 & Cr & [Ar]\,3d$^{5}$\,4s$^{1}$ & 7.585 & 6.7665 & $+$12.1 & 6.004\,k & 5.989\,k & $+$0.25 & 21.3\,min & 4.31\,s \\
+25 & Mn & [Ar]\,3d$^{5}$\,4s$^{2}$ & 7.627 & 7.4340 & $+$2.6 & 6.560\,k & 6.539\,k & $+$0.32 & 23.2\,min & 4.91\,s \\
+26 & Fe & [Ar]\,3d$^{6}$\,4s$^{2}$ & 8.204 & 7.9025 & $+$3.8 & 7.135\,k & 7.112\,k & $+$0.32 & 25.1\,min & 5.33\,s \\
+27 & Co & [Ar]\,3d$^{7}$\,4s$^{2}$ & 8.692 & 7.8810 & $+$10.3 & 7.735\,k & 7.709\,k & $+$0.34 & 27.1\,min & 5.71\,s \\
+28 & Ni & [Ar]\,3d$^{8}$\,4s$^{2}$ & 9.130 & 7.6399 & $+$19.5 & 8.360\,k & 8.333\,k & $+$0.32 & 29.2\,min & 6.05\,s \\
+29 & Cu & [Ar]\,3d$^{10}$\,4s$^{1}$ & 8.596 & 7.7264 & $+$11.3 & 9.003\,k & 8.979\,k & $+$0.27 & 31.4\,min & 5.37\,s \\
+30 & Zn & [Ar]\,3d$^{10}$\,4s$^{2}$ & 9.921 & 9.3942 & $+$5.6 & 9.685\,k & 9.659\,k & $+$0.26 & 33.7\,min & 6.70\,s \\
+31 & Ga & [Ar]\,3d$^{10}$\,4s$^{2}$\,4p$^{1}$ & 5.972 & 5.9993 & $-$0.5 & 10.395\,k & 10.367\,k & $+$0.27 & 36.0\,min & 4.27\,s \\
+32 & Ge & [Ar]\,3d$^{10}$\,4s$^{2}$\,4p$^{2}$ & 7.963 & 7.8994 & $+$0.8 & 11.133\,k & 11.103\,k & $+$0.27 & 38.5\,min & 6.21\,s \\
+33 & As & [Ar]\,3d$^{10}$\,4s$^{2}$\,4p$^{3}$ & 9.872 & 9.7886 & $+$0.9 & 11.897\,k & 11.867\,k & $+$0.25 & 41.0\,min & 8.29\,s \\
+34 & Se & [Ar]\,3d$^{10}$\,4s$^{2}$\,4p$^{4}$ & 9.930 & 9.7524 & $+$1.8 & 12.689\,k & 12.658\,k & $+$0.25 & 43.6\,min & 10.37\,s \\
+35 & Br & [Ar]\,3d$^{10}$\,4s$^{2}$\,4p$^{5}$ & 12.109 & 11.8138 & $+$2.5 & 13.509\,k & 13.474\,k & $+$0.26 & 46.3\,min & 12.64\,s \\
+36 & Kr & [Ar]\,3d$^{10}$\,4s$^{2}$\,4p$^{6}$ & 14.220 & 13.9996 & $+$1.6 & 14.356\,k & 14.326\,k & $+$0.21 & 49.0\,min & 15.07\,s \\
+37 & Rb & [Kr]\,5s$^{1}$ & 4.431 & 4.1771 & $+$6.1 & 15.237\,k & 15.200\,k & $+$0.24 & 51.9\,min & 2.29\,s \\
+38 & Sr & [Kr]\,5s$^{2}$ & 5.889 & 5.6949 & $+$3.4 & 16.147\,k & 16.105\,k & $+$0.26 & 54.8\,min & 3.54\,s \\
+39 & Y & [Kr]\,4d$^{1}$\,5s$^{2}$ & 6.400 & 6.2173 & $+$2.9 & 17.083\,k & 17.038\,k & $+$0.26 & 57.8\,min & 9.96\,s \\
+40 & Zr & [Kr]\,4d$^{2}$\,5s$^{2}$ & 6.767 & 6.6341 & $+$2.0 & 18.047\,k & 17.998\,k & $+$0.27 & 61.0\,min & 4.89\,s \\
+41 & Nb & [Kr]\,4d$^{4}$\,5s$^{1}$ & 7.385 & 6.7588 & $+$9.3 & 19.035\,k & 18.986\,k & $+$0.26 & 64.2\,min & 5.18\,s \\
+42 & Mo & [Kr]\,4d$^{5}$\,5s$^{1}$ & 7.699 & 7.0924 & $+$8.6 & 20.055\,k & 20.000\,k & $+$0.27 & 67.4\,min & 5.62\,s \\
+43 & Tc & [Kr]\,4d$^{5}$\,5s$^{2}$ & 7.349 & 7.1194 & $+$3.2 & 21.108\,k & 21.044\,k & $+$0.30 & 70.8\,min & 6.11\,s \\
+44 & Ru & [Kr]\,4d$^{7}$\,5s$^{1}$ & 7.993 & 7.3605 & $+$8.6 & 22.182\,k & 22.117\,k & $+$0.29 & 74.3\,min & 6.14\,s \\
+45 & Rh & [Kr]\,4d$^{8}$\,5s$^{1}$ & 8.087 & 7.4589 & $+$8.4 & 23.289\,k & 23.220\,k & $+$0.30 & 77.8\,min & 6.32\,s \\
+46 & Pd & [Kr]\,4d$^{10}$ & 9.148 & 8.3368 & $+$9.7 & 24.422\,k & 24.350\,k & $+$0.30 & 81.5\,min & 29.14\,s \\
+47 & Ag & [Kr]\,4d$^{10}$\,5s$^{1}$ & 8.229 & 7.5762 & $+$8.6 & 25.593\,k & 25.514\,k & $+$0.31 & 85.2\,min & 6.58\,s \\
+48 & Cd & [Kr]\,4d$^{10}$\,5s$^{2}$ & 9.416 & 8.9938 & $+$4.7 & 26.794\,k & 26.711\,k & $+$0.31 & 89.0\,min & 8.00\,s \\
+49 & In & [Kr]\,4d$^{10}$\,5s$^{2}$\,5p$^{1}$ & 5.681 & 5.7864 & $-$1.8 & 28.029\,k & 27.940\,k & $+$0.32 & 93.0\,min & 4.75\,s \\
+50 & Sn & [Kr]\,4d$^{10}$\,5s$^{2}$\,5p$^{2}$ & 7.391 & 7.3439 & $+$0.6 & 29.294\,k & 29.200\,k & $+$0.32 & 97.0\,min & 6.56\,s \\
+51 & Sb & [Kr]\,4d$^{10}$\,5s$^{2}$\,5p$^{3}$ & 8.998 & 8.6084 & $+$4.5 & 30.592\,k & 30.491\,k & $+$0.33 & 101.1\,min & 8.45\,s \\
+52 & Te & [Kr]\,4d$^{10}$\,5s$^{2}$\,5p$^{4}$ & 9.078 & 9.0098 & $+$0.8 & 31.921\,k & 31.814\,k & $+$0.34 & 105.3\,min & 10.32\,s \\
+53 & I & [Kr]\,4d$^{10}$\,5s$^{2}$\,5p$^{5}$ & 10.857 & 10.4512 & $+$3.9 & 33.283\,k & 33.169\,k & $+$0.34 & 109.6\,min & 12.30\,s \\
+54 & Xe & [Kr]\,4d$^{10}$\,5s$^{2}$\,5p$^{6}$ & 12.560 & 12.1298 & $+$3.5 & 34.676\,k & 34.561\,k & $+$0.33 & 114.0\,min & 14.38\,s \\
+55 & Cs & [Xe]\,6s$^{1}$ & 4.129 & 3.8939 & $+$6.0 & 36.109\,k & 35.985\,k & $+$0.34 & 118.5\,min & 2.53\,s \\
+56 & Ba & [Xe]\,6s$^{2}$ & 5.395 & 5.2117 & $+$3.5 & 37.574\,k & 37.441\,k & $+$0.36 & 2.05\,h & 3.76\,s \\
+57 & La & [Xe]\,5d$^{1}$\,6s$^{2}$ & 5.838 & 5.5769 & $+$4.7 & 39.071\,k & 38.925\,k & $+$0.38 & 2.13\,h & 4.50\,s \\
+58 & Ce & [Xe]\,4f$^{1}$\,5d$^{1}$\,6s$^{2}$ & 5.906 & 5.5386 & $+$6.6 & 40.594\,k & 40.443\,k & $+$0.37 & 2.21\,h & 4.61\,s \\
+59 & Pr & [Xe]\,4f$^{3}$\,6s$^{2}$ & 5.645 & 5.4702$^{\dagger}$ & $+$3.2 & 42.144\,k & 41.991\,k & $+$0.36 & 2.29\,h & 4.16\,s \\
+60 & Nd & [Xe]\,4f$^{4}$\,6s$^{2}$ & 5.698 & 5.5248 & $+$3.1 & 43.734\,k & 43.569\,k & $+$0.38 & 2.37\,h & 4.24\,s \\
+61 & Pm & [Xe]\,4f$^{5}$\,6s$^{2}$ & 5.750 & 5.5819 & $+$3.0 & 45.359\,k & 45.184\,k & $+$0.39 & 2.46\,h & 4.32\,s \\
+62 & Sm & [Xe]\,4f$^{6}$\,6s$^{2}$ & 5.802 & 5.6437 & $+$2.8 & 47.019\,k & 46.834\,k & $+$0.39 & 2.55\,h & 4.40\,s \\
+63 & Eu & [Xe]\,4f$^{7}$\,6s$^{2}$ & 5.854 & 5.6704 & $+$3.2 & 48.713\,k & 48.519\,k & $+$0.40 & 2.63\,h & 4.47\,s \\
+64 & Gd & [Xe]\,4f$^{7}$\,5d$^{1}$\,6s$^{2}$ & 6.289 & 6.1498 & $+$2.3 & 50.451\,k & 50.239\,k & $+$0.42 & 2.72\,h & 5.21\,s \\
+65 & Tb & [Xe]\,4f$^{9}$\,6s$^{2}$ & 6.099 & 5.8638 & $+$4.0 & 52.212\,k & 51.996\,k & $+$0.41 & 2.82\,h & 4.69\,s \\
+66 & Dy & [Xe]\,4f$^{10}$\,6s$^{2}$ & 6.201 & 5.9391 & $+$4.4 & 54.016\,k & 53.789\,k & $+$0.42 & 2.91\,h & 4.78\,s \\
+67 & Ho & [Xe]\,4f$^{11}$\,6s$^{2}$ & 6.298 & 6.0215 & $+$4.6 & 55.857\,k & 55.618\,k & $+$0.43 & 3.01\,h & 4.87\,s \\
+68 & Er & [Xe]\,4f$^{12}$\,6s$^{2}$ & 6.392 & 6.1077 & $+$4.7 & 57.736\,k & 57.486\,k & $+$0.43 & 3.10\,h & 4.96\,s \\
+69 & Tm & [Xe]\,4f$^{13}$\,6s$^{2}$ & 6.484 & 6.1844 & $+$4.9 & 59.653\,k & 59.390\,k & $+$0.44 & 3.20\,h & 5.05\,s \\
+70 & Yb & [Xe]\,4f$^{14}$\,6s$^{2}$ & 6.576 & 6.2542 & $+$5.2 & 61.609\,k & 61.332\,k & $+$0.45 & 3.31\,h & 5.15\,s \\
+71 & Lu & [Xe]\,4f$^{14}$\,5d$^{1}$\,6s$^{2}$ & 5.502 & 5.4259 & $+$1.4 & 63.611\,k & 63.314\,k & $+$0.47 & 3.41\,h & 10.60\,s \\
+72 & Hf & [Xe]\,4f$^{14}$\,5d$^{2}$\,6s$^{2}$ & 6.959 & 6.8251 & $+$2.0 & 65.655\,k & 65.351\,k & $+$0.47 & 3.52\,h & 14.02\,s \\
+73 & Ta & [Xe]\,4f$^{14}$\,5d$^{3}$\,6s$^{2}$ & 7.788 & 7.5496 & $+$3.2 & 67.740\,k & 67.416\,k & $+$0.48 & 3.62\,h & 7.60\,s \\
+74 & W & [Xe]\,4f$^{14}$\,5d$^{4}$\,6s$^{2}$ & 8.005 & 7.8640 & $+$1.8 & 69.867\,k & 69.525\,k & $+$0.49 & 3.73\,h & 8.21\,s \\
+75 & Re & [Xe]\,4f$^{14}$\,5d$^{5}$\,6s$^{2}$ & 8.186 & 7.8335 & $+$4.5 & 72.037\,k & 71.676\,k & $+$0.50 & 3.84\,h & 8.78\,s \\
+76 & Os & [Xe]\,4f$^{14}$\,5d$^{6}$\,6s$^{2}$ & 8.911 & 8.4382 & $+$5.6 & 74.250\,k & 73.871\,k & $+$0.51 & 3.96\,h & 9.53\,s \\
+77 & Ir & [Xe]\,4f$^{14}$\,5d$^{7}$\,6s$^{2}$ & 9.493 & 8.9670 & $+$5.9 & 76.507\,k & 76.111\,k & $+$0.52 & 4.07\,h & 10.20\,s \\
+78 & Pt & [Xe]\,4f$^{14}$\,5d$^{9}$\,6s$^{1}$ & 9.776 & 8.9588 & $+$9.1 & 78.805\,k & 78.395\,k & $+$0.52 & 4.19\,h & 10.04\,s \\
+79 & Au & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{1}$ & 9.890 & 9.2256 & $+$7.2 & 81.152\,k & 80.725\,k & $+$0.53 & 4.31\,h & 10.36\,s \\
+80 & Hg & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$ & 10.865 & 10.4375 & $+$4.1 & 83.549\,k & 83.102\,k & $+$0.54 & 4.44\,h & 11.93\,s \\
+81 & Tl & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$\,6p$^{1}$ & 6.176 & 6.1083 & $+$1.1 & 85.995\,k & 85.530\,k & $+$0.54 & 4.56\,h & 7.24\,s \\
+82 & Pb & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$\,6p$^{2}$ & 7.599 & 7.4167 & $+$2.5 & 88.490\,k & 88.005\,k & $+$0.55 & 4.69\,h & 9.33\,s \\
+83 & Bi & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$\,6p$^{3}$ & 7.103 & 7.2855 & $-$2.5 & 91.035\,k & 90.524\,k & $+$0.56 & 4.82\,h & 8.49\,s \\
+84 & Po & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$\,6p$^{4}$ & 8.377 & 8.4181 & $-$0.5 & 93.630\,k & 93.105\,k & $+$0.56 & 4.95\,h & 10.49\,s \\
+85 & At & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$\,6p$^{5}$ & 9.617 & 9.3175 & $+$3.2 & 96.277\,k & 95.730\,k & $+$0.57 & 5.08\,h & 12.55\,s \\
+86 & Rn & [Xe]\,4f$^{14}$\,5d$^{10}$\,6s$^{2}$\,6p$^{6}$ & 10.841 & 10.7485 & $+$0.9 & 98.974\,k & 98.404\,k & $+$0.58 & 5.22\,h & 14.67\,s \\
+87 & Fr & [Rn]\,7s$^{1}$ & 4.305 & 4.0727 & $+$5.7 & 101.730\,k & 101.137\,k & $+$0.59 & 5.36\,h & 3.23\,s \\
+88 & Ra & [Rn]\,7s$^{2}$ & 5.496 & 5.2784 & $+$4.1 & 104.541\,k & 103.922\,k & $+$0.60 & 5.50\,h & 4.59\,s \\
+89 & Ac & [Rn]\,6d$^{1}$\,7s$^{2}$ & 5.307 & 5.3802 & $-$1.4 & 107.408\,k & 106.755\,k & $+$0.61 & 5.65\,h & 8.20\,s \\
+90 & Th & [Rn]\,6d$^{2}$\,7s$^{2}$ & 6.539 & 6.3067 & $+$3.7 & 110.330\,k & 109.651\,k & $+$0.62 & 5.80\,h & 6.53\,s \\
+91 & Pa & [Rn]\,5f$^{2}$\,6d$^{1}$\,7s$^{2}$ & 5.741 & 5.8900$^{\dagger}$ & $-$2.5 & 113.302\,k & 112.601\,k & $+$0.62 & 5.95\,h & 9.67\,s \\
+92 & U & [Rn]\,5f$^{3}$\,6d$^{1}$\,7s$^{2}$ & 5.820 & 6.1940 & $-$6.0 & 116.335\,k & 115.606\,k & $+$0.63 & 6.10\,h & 10.10\,s \\
+93 & Np & [Rn]\,5f$^{4}$\,6d$^{1}$\,7s$^{2}$ & 5.856 & 6.2656 & $-$6.5 & 119.432\,k & -- & -- & 6.26\,h & 10.43\,s \\
+94 & Pu & [Rn]\,5f$^{6}$\,7s$^{2}$ & 6.108 & 6.0258 & $+$1.4 & 122.582\,k & -- & -- & 6.42\,h & 5.84\,s \\
+95 & Am & [Rn]\,5f$^{7}$\,7s$^{2}$ & 6.154 & 5.9738 & $+$3.0 & 125.805\,k & -- & -- & 6.58\,h & 5.93\,s \\
+96 & Cm & [Rn]\,5f$^{7}$\,6d$^{1}$\,7s$^{2}$ & 5.806 & 5.9922 & $-$3.1 & 129.095\,k & -- & -- & 6.74\,h & 11.00\,s \\
+97 & Bk & [Rn]\,5f$^{9}$\,7s$^{2}$ & 6.454 & 6.1978 & $+$4.1 & 132.445\,k & -- & -- & 6.91\,h & 6.21\,s \\
+98 & Cf & [Rn]\,5f$^{10}$\,7s$^{2}$ & 6.573 & 6.2819 & $+$4.6 & 135.866\,k & -- & -- & 7.08\,h & 6.32\,s \\
+99 & Es & [Rn]\,5f$^{11}$\,7s$^{2}$ & 6.683 & 6.3684 & $+$4.9 & 139.360\,k & -- & -- & 7.26\,h & 6.43\,s \\
+100 & Fm & [Rn]\,5f$^{12}$\,7s$^{2}$ & 6.788 & 6.5000$^{\dagger}$ & $+$4.4 & 142.923\,k & -- & -- & 7.44\,h & 6.54\,s \\
+101 & Md & [Rn]\,5f$^{13}$\,7s$^{2}$ & 6.890 & 6.5800$^{\dagger}$ & $+$4.7 & 146.564\,k & -- & -- & 7.62\,h & 6.65\,s \\
+102 & No & [Rn]\,5f$^{14}$\,7s$^{2}$ & 6.991 & 6.6262 & $+$5.5 & 150.282\,k & -- & -- & 7.80\,h & 6.76\,s \\
+103 & Lr & [Rn]\,5f$^{14}$\,7s$^{2}$\,7p$^{1}$ & 4.844 & 4.9600 & $-$2.3 & 154.082\,k & -- & -- & 7.99\,h & 4.78\,s \\
+104 & Rf & [Rn]\,5f$^{14}$\,6d$^{2}$\,7s$^{2}$ * & 6.089 & 6.0200$^{\dagger}$ & $+$1.2 & 157.965\,k & -- & -- & 8.18\,h & 12.72\,s \\
+105 & Db & [Rn]\,5f$^{14}$\,6d$^{3}$\,7s$^{2}$ * & 7.300 & 6.8000$^{\dagger}$ & $+$7.4 & 161.934\,k & -- & -- & 8.38\,h & 15.74\,s \\
+106 & Sg & [Rn]\,5f$^{14}$\,6d$^{4}$\,7s$^{2}$ * & 8.459 & 7.8000$^{\dagger}$ & $+$8.4 & 165.991\,k & -- & -- & 8.58\,h & 18.66\,s \\
+107 & Bh & [Rn]\,5f$^{14}$\,6d$^{5}$\,7s$^{2}$ * & 9.476 & 7.7000$^{\dagger}$ & $+$23.1 & 170.138\,k & -- & -- & 8.78\,h & 12.45\,s \\
+108 & Hs & [Rn]\,5f$^{14}$\,6d$^{6}$\,7s$^{2}$ * & 8.508 & 7.6000$^{\dagger}$ & $+$11.9 & 174.381\,k & -- & -- & 8.99\,h & 24.23\,s \\
+109 & Mt & [Rn]\,5f$^{14}$\,6d$^{7}$\,7s$^{2}$ * & 9.797 & 8.2914$^{\dagger}$ & $+$18.2 & 178.705\,k & -- & -- & 9.20\,h & 26.99\,s \\
+110 & Ds & [Rn]\,5f$^{14}$\,6d$^{8}$\,7s$^{2}$ * & 11.029 & 9.9497$^{\dagger}$ & $+$10.8 & 183.137\,k & -- & -- & 9.42\,h & 29.82\,s \\
+111 & Rg & [Rn]\,5f$^{14}$\,6d$^{9}$\,7s$^{2}$ * & 12.225 & 10.5716$^{\dagger}$ & $+$15.6 & 187.674\,k & -- & -- & 9.64\,h & 32.70\,s \\
+112 & Cn & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$ * & 13.396 & 11.9707$^{\dagger}$ & $+$11.9 & 192.313\,k & -- & -- & 9.87\,h & 35.62\,s \\
+113 & Nh & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$\,7p$^{1}$ * & 7.603 & 7.3058$^{\dagger}$ & $+$4.1 & 197.070\,k & -- & -- & 10.10\,h & 11.76\,s \\
+114 & Fl & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$\,7p$^{2}$ * & 8.895 & 8.6251$^{\dagger}$ & $+$3.1 & 201.936\,k & -- & -- & 10.33\,h & 14.07\,s \\
+115 & Mc & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$\,7p$^{3}$ * & 5.573 & 5.5791$^{\dagger}$ & $-$0.1 & 206.927\,k & -- & -- & 10.57\,h & 7.27\,s \\
+116 & Lv & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$\,7p$^{4}$ * & 6.831 & 6.8808$^{\dagger}$ & $-$0.7 & 212.036\,k & -- & -- & 10.81\,h & 9.26\,s \\
+117 & Ts & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$\,7p$^{5}$ * & 8.001 & 7.6996$^{\dagger}$ & $+$3.9 & 217.278\,k & -- & -- & 11.06\,h & 11.26\,s \\
+118 & Og & [Rn]\,5f$^{14}$\,6d$^{10}$\,7s$^{2}$\,7p$^{6}$ * & 9.127 & 8.9133$^{\dagger}$ & $+$2.4 & 222.656\,k & -- & -- & 11.32\,h & 13.30\,s \\
+\end{longtable}}
+
+\section{Alpha emitters}\label{app:alpha}
+{\footnotesize
+\noindent Gamow half-lives use $r_0=1.2$~fm and no fitted constant. Measured values marked $^\dagger$ are alpha partial
+half-lives.
+
+\noindent\textbf{Erratum ($^{*}$).} The second edition listed U-238 with $Q=4.271$~MeV. AME2020 atomic masses give
+$Q=4.2699$~MeV, about 1~keV lower. With the corrected value the Gamow half-life is $4.69\times10^{9}$~yr, not
+$4.58\times10^{9}$~yr, and the log ratio is $+0.02$, not $+0.01$ (worked step by step in Section~\ref{sec:decaymethod}).
+Recomputing all 35 rows from AME2020 reproduces every other row's $Q$, $\beta$, $\eta$, $2G$ and log ratio to within
+one unit in the last printed digit, and every other Gamow half-life to within $1.5\%$ (under $0.01$ decades). The summary statistics move slightly: the RMS error at $r_0=1.2$~fm is $0.553$ decades (printed $0.55$; the second edition printed
+$0.56$), and at $r_0=1.15$~fm it is $0.457$ (printed $0.46$; previously $0.45$).
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrrr}
+\toprule
+nuclide & $Q$ (MeV) & $\beta$ & $\eta$ & $2G$ & Gamow $t_{1/2}$ & measured & $\log_{10}$ ratio\\
+\midrule\endhead
+\bottomrule\endfoot
+Te-106 & 4.290 & 0.0489 & 14.92 & 39.5 & 97.7\,$\mu$s & 78\,$\mu$s & $+$0.10 \\
+Nd-144 & 1.901 & 0.0324 & 26.13 & 101.6 & $4.74\times10^{15}$\,yr & $2.29\times10^{15}$\,yr & $+$0.32 \\
+Sm-146 & 2.529 & 0.0374 & 23.44 & 83.8 & $7.83\times10^{7}$\,yr & $9.2\times10^{7}$\,yr & $-$0.07 \\
+Sm-148 & 1.987 & 0.0331 & 26.45 & 102.3 & $9.65\times10^{15}$\,yr & $6.3\times10^{15}$\,yr & $+$0.19 \\
+Gd-148 & 3.271 & 0.0425 & 21.30 & 69.5 & 43.6\,yr & 86.9\,yr & $-$0.30 \\
+Dy-154 & 2.945 & 0.0403 & 23.19 & 79.7 & $1.29\times10^{6}$\,yr & $1.4\times10^{6}$\,yr & $-$0.03 \\
+Pt-190 & 3.269 & 0.0423 & 26.21 & 90.5 & $6.32\times10^{10}$\,yr & $4.83\times10^{11}$\,yr & $-$0.88 \\
+Po-210 & 5.408 & 0.0544 & 22.00 & 61.2 & 3.4\,d & 138\,d & $-$1.61 \\
+Po-212 & 8.954 & 0.0700 & 17.10 & 32.3 & 0.0629\,$\mu$s & 0.294\,$\mu$s & $-$0.67 \\
+Po-214 & 7.834 & 0.0654 & 18.29 & 39.0 & 55.4\,$\mu$s & 163\,$\mu$s & $-$0.47 \\
+Po-216 & 6.906 & 0.0614 & 19.48 & 45.9 & 56.8\,ms & 144\,ms & $-$0.40 \\
+Po-218 & 6.115 & 0.0578 & 20.70 & 53.0 & 77.6\,s & 3.1\,min & $-$0.38 \\
+Rn-220 & 6.405 & 0.0592 & 20.72 & 52.2 & 33.6\,s & 55.6\,s & $-$0.22 \\
+Rn-222 & 5.590 & 0.0553 & 22.18 & 60.8 & 2.33\,d & 3.82\,d & $-$0.21 \\
+Ra-224 & 5.789 & 0.0562 & 22.32 & 60.7 & 2.02\,d & 3.63\,d & $-$0.25 \\
+Ra-226 & 4.871 & 0.0516 & 24.33 & 72.8 & $1.05\times10^{3}$\,yr & $1.6\times10^{3}$\,yr & $-$0.18 \\
+Th-228 & 5.520 & 0.0549 & 23.39 & 66.1 & 1.27\,yr & 1.91\,yr & $-$0.18 \\
+Th-230 & 4.770 & 0.0510 & 25.16 & 76.8 & $5.78\times10^{4}$\,yr & $7.54\times10^{4}$\,yr & $-$0.12 \\
+Th-232 & 4.082 & 0.0472 & 27.21 & 89.1 & $1.47\times10^{10}$\,yr & $1.4\times10^{10}$\,yr & $+$0.02 \\
+U-234 & 4.857 & 0.0515 & 25.51 & 77.8 & $1.62\times10^{5}$\,yr & $2.46\times10^{5}$\,yr & $-$0.18 \\
+U-236 & 4.573 & 0.0500 & 26.29 & 82.5 & $1.79\times10^{7}$\,yr & $2.34\times10^{7}$\,yr & $-$0.12 \\
+U-238$^{*}$ & 4.270 & 0.0483 & 27.21 & 88.0 & $4.69\times10^{9}$\,yr & $4.46\times10^{9}$\,yr & $+$0.02 \\
+Pu-238 & 5.593 & 0.0552 & 24.30 & 69.5 & 36.3\,yr & 87.7\,yr & $-$0.38 \\
+Pu-240 & 5.256 & 0.0536 & 25.07 & 74.0 & $3.59\times10^{3}$\,yr & $6.56\times10^{3}$\,yr & $-$0.26 \\
+Pu-242 & 4.984 & 0.0521 & 25.75 & 78.0 & $2.03\times10^{5}$\,yr & $3.75\times10^{5}$\,yr & $-$0.27 \\
+Pu-244 & 4.666 & 0.0504 & 26.61 & 83.2 & $3.74\times10^{7}$\,yr & $8.14\times10^{7}$\,yr$^{\dagger}$ & $-$0.34 \\
+Cm-244 & 5.902 & 0.0567 & 24.18 & 67.6 & 5.54\,yr & 18.1\,yr & $-$0.51 \\
+Cm-248 & 5.162 & 0.0531 & 25.86 & 77.6 & $1.26\times10^{5}$\,yr & $3.8\times10^{5}$\,yr$^{\dagger}$ & $-$0.48 \\
+Cf-252 & 6.217 & 0.0582 & 24.07 & 65.7 & 307\,d & 2.73\,yr$^{\dagger}$ & $-$0.51 \\
+Fm-254 & 7.307 & 0.0631 & 22.66 & 56.5 & 38.1\,min & 3.24\,h & $-$0.71 \\
+No-254 & 8.226 & 0.0670 & 21.79 & 50.6 & 5.89\,s & 56.9\,s$^{\dagger}$ & $-$0.99 \\
+Hs-270 & 9.070 & 0.0703 & 22.01 & 48.8 & 1.04\,s & 7.6\,s & $-$0.86 \\
+Fl-288 & 10.076 & 0.0740 & 22.08 & 46.3 & 75.8\,ms & 653\,ms & $-$0.94 \\
+Lv-292 & 10.791 & 0.0766 & 21.71 & 43.3 & 3.81\,ms & 16\,ms & $-$0.62 \\
+Og-294 & 11.867 & 0.0803 & 21.07 & 38.9 & 42.6\,$\mu$s & 580\,$\mu$s & $-$1.13 \\
+\end{longtable}}
+
+\section{The radioactive edge: longest-lived isotopes}\label{app:nuc}
+{\footnotesize
+\noindent NUBASE2020 values as quoted on the isotope pages. Bracketed values are alternatives printed there.
+\begin{longtable}{rlll}
+\toprule
+$Z$ & isotope & half-life & mode\\
+\midrule\endhead
+\bottomrule\endfoot
+43 & Tc-97 & 4.21(16)$\times$10$^{6}$ y & EC \\
+61 & Pm-145 & 17.7(4) y & EC \\
+83 & Bi-209 & 2.01(8)$\times$10$^{19}$ y & $\alpha$ \\
+84 & Po-209 & 124(3) y & $\alpha$ \\
+85 & At-210 & 8.1(4) h & EC/$\beta^+$ \\
+86 & Rn-222 & 3.8215(2) d & $\alpha$ \\
+87 & Fr-223 & 22.00(7) min & $\beta^-$ \\
+88 & Ra-226 & 1600(7) y & $\alpha$ \\
+89 & Ac-227 & 21.772(3) y & $\beta^-$ \\
+90 & Th-232 & 1.40(1)$\times$10$^{10}$ y & $\alpha$ \\
+91 & Pa-231 & 3.265(20)$\times$10$^{4}$ y & $\alpha$ \\
+92 & U-238 & 4.463(3)$\times$10$^{9}$ y & $\alpha$ \\
+93 & Np-237 & 2.144(7)$\times$10$^{6}$ y & $\alpha$ \\
+94 & Pu-244 & 8.13(3)$\times$10$^{7}$ y & $\alpha$ \\
+95 & Am-243 & 7350(9) y & $\alpha$ \\
+96 & Cm-247 & 1.56(5)$\times$10$^{7}$ y & $\alpha$ \\
+97 & Bk-247 & 1.38(25)$\times$10$^{3}$ y & $\alpha$ \\
+98 & Cf-251 & 898(44) y & $\alpha$ \\
+99 & Es-252 & 471.7(19) d & $\alpha$ \\
+100 & Fm-257 & 100.5(2) d & $\alpha$ \\
+101 & Md-258 & 51.59(29) d & $\alpha$ \\
+102 & No-259 & 58(5) min & $\alpha$ \\
+103 & Lr-266 & 11 ($+$21/$-$5) h [22(14) h] & SF \\
+104 & Rf-267 & 48 ($+$23/$-$12) min & SF \\
+105 & Db-268 & 16 ($+$6/$-$4) h & $\alpha$/SF \\
+106 & Sg-269 & 13 ($+$6/$-$4) min & $\alpha$ \\
+107 & Bh-270 & 2.4 ($+$4.4/$-$0.9) min & $\alpha$ \\
+108 & Hs-271 & 46 ($+$56/$-$16) s & $\alpha$ \\
+109 & Mt-278 & 4.5 ($+$3.5/$-$1.3) s [6(3) s] & $\alpha$ \\
+110 & Ds-281 & 14(3) s & SF \\
+111 & Rg-282 & 100 ($+$70/$-$30) s & $\alpha$ \\
+112 & Cn-285 & 28 ($+$9/$-$6) s [30(8) s] & $\alpha$ \\
+113 & Nh-286 & 9.5 ($+$6.3/$-$2.7) s [12(5) s] & $\alpha$ \\
+114 & Fl-289 & 1.9 ($+$0.7/$-$0.4) s [2.1(6) s] & $\alpha$ \\
+115 & Mc-290 & 650 ($+$490/$-$200) ms & $\alpha$ \\
+116 & Lv-293 & 57 ($+$43/$-$17) ms [70(30) ms] & $\alpha$ \\
+117 & Ts-294 & 51 ($+$38/$-$16) ms [70(30) ms] & $\alpha$ \\
+118 & Og-294 & 0.58 ($+$0.44/$-$0.18) ms [0.7(3) ms] & $\alpha$ \\
+\end{longtable}}
+
+\begin{thebibliography}{99}\small
+\bibitem{RoseWelton} M.~E. Rose and T.~A. Welton, ``The virial theorem for a Dirac particle,'' Phys.\ Rev.\ \textbf{86}, 432 (1952).
+\bibitem{Fock30} V. Fock, ``Bemerkung zum Virialsatz,'' Z.\ Phys.\ \textbf{63}, 855 (1930).
+\bibitem{LLfields} L.~D. Landau and E.~M. Lifshitz, \emph{The Classical Theory of Fields}, 4th rev.\ English ed.\
+(Pergamon, Oxford, 1975), \S34, eq.~(34.4).
+\bibitem{Shafranov} V.~D. Shafranov, ``Virial theorem for a system of charged particles,'' Sov.\ Phys.\ Usp.\
+\textbf{22}, 368 (1979).
+\bibitem{Gaite} J. Gaite, ``The relativistic virial theorem and scale invariance,'' Phys.\ Usp.\ \textbf{56}, 919
+(2013), arXiv:1306.0722.
+\bibitem{Adkins} G.~S. Adkins, ``Dirac--Coulomb energy levels and expectation values,'' Am.\ J.\ Phys.\ \textbf{76},
+579 (2008).
+\bibitem{Suslov} S.~K. Suslov, ``Expectation values in relativistic Coulomb problems,'' J.\ Phys.\ B \textbf{42}, 185003
+(2009).
+\bibitem{Bahcall61} J.~N. Bahcall, ``Virial theorem for many-electron Dirac systems,'' Phys.\ Rev.\ \textbf{124}, 923
+(1961).
+\bibitem{MatsuokaKoga} O. Matsuoka and T. Koga, ``Relativistic virial theorem for atoms,'' Theor.\ Chem.\ Acc.\
+\textbf{105}, 473 (2001).
+\bibitem{FFG22} C. Froese Fischer and M. Godefroid, ``Variational methods for atoms and the virial theorem,'' Atoms
+\textbf{10}, 110 (2022), arXiv:2109.12693.
+\bibitem{Sommerfeld} A. Sommerfeld, Ann.\ Phys.\ (Leipzig) \textbf{51}, 1 (1916).
+\bibitem{PieperGreiner} W. Pieper and W. Greiner, Z.\ Phys.\ \textbf{218}, 327 (1969).
+\bibitem{KohnSham} W. Kohn and L.~J. Sham, Phys.\ Rev.\ \textbf{140}, A1133 (1965).
+\bibitem{PZ81} J.~P. Perdew and A. Zunger, Phys.\ Rev.\ B \textbf{23}, 5048 (1981).
+\bibitem{Slater72} J.~C. Slater, Adv.\ Quantum Chem.\ \textbf{6}, 1 (1972).
+\bibitem{Janak} J.~F. Janak, Phys.\ Rev.\ B \textbf{18}, 7165 (1978).
+\bibitem{Gamow} G. Gamow, Z.\ Phys.\ \textbf{51}, 204 (1928).
+\bibitem{GurneyCondon} R.~W. Gurney and E.~U. Condon, Nature \textbf{122}, 439 (1928).
+\bibitem{Weitz} M. Weitz \emph{et al.}, Phys.\ Rev.\ A \textbf{52}, 2664 (1995).
+\bibitem{Herzberg} G. Herzberg, ``Lamb shift of the $1^2S$ ground state of deuterium,'' Proc.\ R.\ Soc.\ Lond.\ A \textbf{234}, 516 (1956).
+\bibitem{PFinsight} N. Parker, ``Revisiting the deuterium Lyman alpha line experiment,'' Physics Forums Insights (2019, revised 2024), \url{https://www.physicsforums.com/insights/the-deuterium-lyman-alpha-line/}.
+\bibitem{Gumberidze} A. Gumberidze \emph{et al.}, Phys.\ Rev.\ Lett.\ \textbf{94}, 223001 (2005).
+\bibitem{YerokhinShabaev} V.~A. Yerokhin and V.~M. Shabaev, ``Lamb shift of $n=1$ and $n=2$ states of hydrogen-like
+atoms, $1\le Z\le110$,'' J.\ Phys.\ Chem.\ Ref.\ Data \textbf{44}, 033103 (2015).
+\bibitem{CODATA2022} P.~J. Mohr, E. Tiesinga, D.~B. Newell and B.~N. Taylor, ``CODATA recommended values of the
+fundamental physical constants: 2022,'' \url{https://physics.nist.gov/cuu/Constants/}.
+\bibitem{Moseley} H.~G.~J. Moseley, Phil.\ Mag.\ \textbf{26}, 1024 (1913).
+\bibitem{XDB} A.~C. Thompson \emph{et al.}, \emph{X-ray Data Booklet}, Lawrence Berkeley National Laboratory, Tables 1-1 and 1-2, \url{https://xdb.lbl.gov}.
+\bibitem{NISThandbook} J.~E. Sansonetti and W.~C. Martin, ``Handbook of basic atomic spectroscopic data,'' J.\ Phys.\ Chem.\ Ref.\ Data \textbf{34}, 1559 (2005); \url{https://physics.nist.gov/PhysRefData/Handbook}.
+\bibitem{NUBASE} F.~G. Kondev \emph{et al.}, ``The NUBASE2020 evaluation of nuclear physics properties,'' Chin.\ Phys.\ C \textbf{45}, 030001 (2021).
+\bibitem{AME2020} M. Wang \emph{et al.}, ``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,'' Chin.\ Phys.\ C \textbf{45}, 030003 (2021).
+\bibitem{VolzSchmoranzer} U. Volz and H. Schmoranzer, Phys.\ Scr.\ \textbf{T65}, 48 (1996).
+\bibitem{Lange} R. Lange \emph{et al.}, Phys.\ Rev.\ Lett.\ \textbf{126}, 011102 (2021).
+\bibitem{DESI} DESI Collaboration, ``DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological
+constraints,'' arXiv:2503.14738 (2025).
+\bibitem{Botermann} B. Botermann \emph{et al.}, ``Test of time dilation using stored Li$^+$ ions as clocks at
+  relativistic speed,'' Phys.\ Rev.\ Lett.\ \textbf{113}, 120405 (2014); erratum \textbf{114}, 239902 (2015).
+\bibitem{Slater33} J.~C. Slater, ``The virial and molecular structure,'' J.\ Chem.\ Phys.\ \textbf{1}, 687 (1933).
+\bibitem{Schwarz} W.~H.~E. Schwarz, ``The full story of the electron configurations of the transition elements,''
+  J.\ Chem.\ Educ.\ \textbf{87}, 444 (2010).
+\bibitem{NISTASD} A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, \emph{NIST Atomic Spectra Database}, \url{https://physics.nist.gov/asd}.
+\bibitem{KLM2005} S. G. Karshenboim, R. N. Lee and A. I. Milstein, ``$g$ factor of an electron or muon bound by an arbitrary central potential,'' Phys. Rev. A 72, 042101 (2005), \url{https://arxiv.org/abs/hep-ph/0506060}.
+\bibitem{WieseFuhr} W. L. Wiese and J. R. Fuhr, ``Accurate Atomic Transition Probabilities for Hydrogen, Helium, and Lithium,'' J. Phys. Chem. Ref. Data 38, 565 (2009), Table 6, \url{https://doi.org/10.1063/1.3077727}.
+\end{thebibliography}
+\end{document}
